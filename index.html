@@ -1,4 +1,9 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حِرفة مصرية | Hirfa - منصة العمل الحر والحرف اليدوية بنظام الضمان المالي</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -216,7 +221,26 @@
     }
   </style>
 </head>
-<!-- ... existing code ... -->
+<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- Top Escrow Trust Ribbon -->
+  <div class="bg-nile-950 text-sand-100 text-xs py-2 px-4 border-b border-nile-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        <span data-i18n="topTrustBanner">نظام الضمان المالي من حِرفة: أموالك محفوظة بأمان ولا تُحوَّل للبائع إلا بعد استلامك وموافقتك الكاملة.</span>
+      </div>
+      <div class="flex items-center gap-3 text-sand-300">
+        <span class="hidden sm:inline" data-i18n="paymentBadges">وسائل الدفع المعتمدة: إنستا باي • فودافون كاش • فوري • ميزة</span>
+        <button onclick="toggleLanguage()" class="px-2.5 py-0.5 rounded-md bg-nile-800 hover:bg-nile-700 text-white font-semibold transition-colors cursor-pointer">
+          <span id="lang-toggle-label">English</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Navigation Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sand-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -259,7 +283,44 @@
         </div>
 
         <!-- Role Switcher Pill (Core SaaS Perspective Toggle) -->
-<!-- ... existing code ... -->
+        <div class="flex items-center bg-sand-100 p-1 rounded-2xl border border-sand-200 shadow-inner">
+          <span class="text-xs font-semibold text-slate-500 px-2.5 hidden md:inline" data-i18n="viewAs">وضع العرض:</span>
+          <button onclick="setRole('client')" id="role-btn-client" class="role-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-nile-900 text-white shadow-sm">
+            <span data-i18n="roleClient">عميل / شركة</span>
+          </button>
+          <button onclick="setRole('seller')" id="role-btn-seller" class="role-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-nile-900">
+            <span data-i18n="roleSeller">مستقل / حرفي</span>
+          </button>
+          <button onclick="setRole('admin')" id="role-btn-admin" class="role-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-nile-900">
+            <span data-i18n="roleAdmin">إدارة الضمان</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 sm:gap-2 w-full lg:w-auto justify-between lg:justify-end border-t lg:border-t-0 pt-2 lg:pt-0 border-sand-200">
+          <button onclick="switchMainTab('marketplace')" id="nav-tab-marketplace" class="main-nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta-500 text-white shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span data-i18n="tabMarketplace">تصفح السوق</span>
+          </button>
+          <button onclick="switchMainTab('workspace')" id="nav-tab-workspace" class="main-nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-sand-100 transition-all cursor-pointer relative">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span data-i18n="tabWorkspace">غرفة الضمان والطلبات</span>
+            <span id="active-orders-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-nile-900 text-white">3</span>
+          </button>
+          <button onclick="switchMainTab('wallet')" id="nav-tab-wallet" class="main-nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-sand-100 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            <span data-i18n="tabWallet">المحفظة المالية وسحب الأرباح</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ==================== TAB 1: MARKETPLACE VIEW ==================== -->
+    <section id="view-marketplace" class="space-y-8">
       <!-- Hero Banner -->
       <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-nile-950 via-nile-900 to-nile-800 text-white p-6 sm:p-10 shadow-xl">
         <div class="absolute inset-0 opacity-10 egyptian-pattern pointer-events-none"></div>
@@ -288,7 +349,7 @@
                   <path class="brush-stroke-path brush-stroke-delay-2" d="M2 6C36 2 84 2 118 6.5" stroke="#D49B35" stroke-width="3.5" stroke-linecap="round" />
                 </svg>
               </div>
-              <button onclick="replayLogoAnimation('hero-brand-showcase'); replayLogoAnimation('nav-brand-logo');" class="ms-auto px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-sand-100 flex items-center gap-1.5 transition-all" title="إعادة تشغيل حركة الفرشاة">
+              <button onclick="replayLogoAnimation('hero-brand-showcase'); replayLogoAnimation('nav-brand-logo');" class="ms-auto px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-sand-100 flex items-center gap-1.5 transition-all cursor-pointer" title="إعادة تشغيل حركة الفرشاة">
                 <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 <span data-i18n="replayLogoBtn">حركة الشعار</span>
               </button>
@@ -301,27 +362,1317 @@
             <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold leading-tight" data-i18n="heroTitle">
               وظّف أفضل المستقلين المصريين، واقتنِ أرقى الحرف اليدوية الأصيلة بأمان تام.
             </h1>
-<!-- ... existing code ... -->
+            <p class="text-sand-200 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+              نربط الشركات والعملاء بأمهر المبرمجين والمصممين عن بُعد، إلى جانب أصحاب الحرف اليدوية والمشاريع المنزلية من أسوان للإسكندرية — مع نظام ضمان مالي يحفظ حقك حتى الاستلام.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="document.getElementById('marketplace-filters').scrollIntoView({behavior:'smooth'})" class="px-5 py-3 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm shadow-lg shadow-terracotta-500/30 transition-all cursor-pointer" data-i18n="ctaExplore">
+                استكشف الخدمات والمنتجات
+              </button>
+              <button onclick="openNewListingModal()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-all cursor-pointer" data-i18n="ctaPostListing">
+                + أضف خدمتك أو منتجك اليدوي
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Step Escrow Visual Flow Card -->
+          <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 class="font-bold text-base text-gold-500 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span data-i18n="escrowBoxTitle">كيف يحميك نظام الضمان في حِرفة؟</span>
+              </h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold">100% آمن</span>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-terracotta-500 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <p class="font-bold text-white" data-i18n="step1Title">إيداع المبلغ في خزينة الضمان</p>
+                  <p class="text-sand-300 text-xs" data-i18n="step1Desc">يدفع العميل عبر إنستا باي أو البطاقة وتُحجز القيمة لدى حِرفة.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold-500 text-nile-950 font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <p class="font-bold text-white" data-i18n="step2Title">التنفيذ الرقمي أو الشحن للمنزل</p>
+                  <p class="text-sand-300 text-xs" data-i18n="step2Desc">يبدأ المستقل العمل أو يشحن الحرفي المنتج اليدوي مع رقم تتبع.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500 text-nile-950 font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <p class="font-bold text-white" data-i18n="step3Title">التأكيد وتحرير المستحقات فوراً</p>
+                  <p class="text-sand-300 text-xs" data-i18n="step3Desc">عند موافقة العميل، تُحوَّل الأرباح لمحفظة البائع للسحب الفوري.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketplace Filters & Search -->
+      <div id="marketplace-filters" class="bg-white rounded-3xl p-4 sm:p-5 border border-sand-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <!-- Category Segment Switch -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterCategory('all')" id="cat-btn-all" class="cat-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-nile-900 text-white transition-all cursor-pointer" data-i18n="catAll">
+              الكل (12)
+            </button>
+            <button onclick="filterCategory('remote')" id="cat-btn-remote" class="cat-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition-all cursor-pointer flex items-center gap-1.5">
+              <span>💻</span>
+              <span data-i18n="catRemote">خدمات العمل الحر عن بُعد</span>
+            </button>
+            <button onclick="filterCategory('handmade')" id="cat-btn-handmade" class="cat-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition-all cursor-pointer flex items-center gap-1.5">
+              <span>🏺</span>
+              <span data-i18n="catHandmade">الحرف اليدوية والمنتجات المنزلية</span>
+            </button>
+          </div>
+
+          <!-- Search & Governorate Filter -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 sm:w-64">
+              <input type="text" id="search-input" oninput="renderListings()" placeholder="ابحث عن خدمة، خزف، برمجة..." class="w-full ps-9 pe-3 py-2 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-nile-900" />
+              <svg class="w-4 h-4 text-slate-400 absolute start-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <select id="gov-filter" onchange="renderListings()" class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-nile-900">
+              <option value="all" data-i18n="allGovs">كل المحافظات المصرية</option>
+              <option value="القاهرة">القاهرة</option>
+              <option value="الجيزة">الجيزة</option>
+              <option value="الإسكندرية">الإسكندرية</option>
+              <option value="الفيوم">الفيوم (قرية تونس)</option>
+              <option value="أسوان">أسوان والنوبة</option>
+              <option value="شمال سيناء">شمال سيناء (العريش)</option>
+              <option value="المنوفية">المنوفية</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listings Grid -->
+      <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ESCROW WORKSPACE & ORDERS ==================== -->
+    <section id="view-workspace" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-sand-200 shadow-sm">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-nile-900" data-i18n="workspaceTitle">غرفة الضمان المالي وإدارة الطلبات</h2>
+            <span id="role-indicator-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-nile-100 text-nile-900">وضع: عميل / شركة</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="workspaceSubtitle">تابع حالة المبالغ المحتجزة في الضمان، تسليم الملفات أو الشحنات، وتحرير المستحقات بأمان.</p>
+        </div>
+        <div class="flex items-center gap-3 bg-sand-50 px-4 py-3 rounded-2xl border border-sand-200">
+          <div class="text-end">
+            <p class="text-xs text-slate-500" data-i18n="totalInEscrowLabel">إجمالي المبالغ قيد الضمان حالياً</p>
+            <p id="workspace-total-escrow" class="text-lg font-extrabold text-nile-900">7,450 ج.م</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-500 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Orders Container -->
+      <div id="orders-list" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SELLER WALLET & PAYOUTS ==================== -->
+    <section id="view-wallet" class="hidden space-y-6">
+      <!-- Wallet Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-gradient-to-br from-nile-900 to-nile-800 text-white rounded-3xl p-6 shadow-md">
+          <p class="text-xs text-sand-300 font-semibold" data-i18n="withdrawableBalance">الرصيد المتاح للسحب الفوري</p>
+          <p id="wallet-available" class="text-3xl font-extrabold mt-2">4,850 ج.م</p>
+          <p class="text-xs text-emerald-300 mt-2 flex items-center gap-1">
+            <span>✓</span>
+            <span data-i18n="afterCommissionNote">صافي الأرباح بعد خصم عمولة المنصة (10%)</span>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-sand-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-semibold" data-i18n="pendingEscrowBalance">أرباح معلقة في خزينة الضمان</p>
+          <p id="wallet-pending" class="text-3xl font-extrabold text-gold-500 mt-2">6,705 ج.م</p>
+          <p class="text-xs text-slate-400 mt-2" data-i18n="pendingEscrowNote">تُضاف تلقائياً لرصيدك المتاح فور تأكيد العملاء للاستلام</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-sand-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <p class="text-xs text-slate-500 font-semibold" data-i18n="instantPayoutTitle">سحب الأرباح داخل مصر</p>
+            <p class="text-sm font-bold text-nile-900 mt-1" data-i18n="payoutMethodsList">إنستا باي (InstaPay) • فودافون كاش • تحويل بنكي</p>
+          </div>
+          <button onclick="openPayoutModal()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm shadow-sm transition-all cursor-pointer" data-i18n="requestPayoutBtn">
+            طلب سحب الرصيد الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Ledger Table -->
+      <div class="bg-white rounded-3xl border border-sand-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-sand-200 flex items-center justify-between">
+          <h3 class="font-extrabold text-nile-900 text-base" data-i18n="ledgerTitle">سجل المعاملات المالية والضمان</h3>
+          <span class="text-xs text-slate-500" data-i18n="currencyNote">جميع المبالغ بالجنيه المصري (EGP)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-start">
+            <thead class="bg-sand-50 text-slate-600 text-xs uppercase border-b border-sand-200">
+              <tr>
+                <th class="py-3.5 px-4 text-start" data-i18n="colRef">رقم المرجع</th>
+                <th class="py-3.5 px-4 text-start" data-i18n="colDesc">البيان</th>
+                <th class="py-3.5 px-4 text-start" data-i18n="colMethod">وسيلة الدفع / السحب</th>
+                <th class="py-3.5 px-4 text-start" data-i18n="colStatus">حالة الضمان</th>
+                <th class="py-3.5 px-4 text-end" data-i18n="colAmount">صافي المبلغ</th>
+              </tr>
+            </thead>
+            <tbody id="wallet-ledger-body" class="divide-y divide-sand-100">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: ESCROW CHECKOUT MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-nile-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sand-200 space-y-5 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-nile-100 text-nile-900 flex items-center justify-center font-bold">🛡️</span>
+          <h3 class="font-extrabold text-lg text-nile-900" data-i18n="checkoutModalTitle">إتمام الطلب عبر خزينة ضمان حِرفة</h3>
+        </div>
+        <button onclick="closeModal('checkout-modal')" class="w-8 h-8 rounded-full hover:bg-sand-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+
+      <div id="checkout-item-summary" class="bg-sand-50 p-4 rounded-2xl border border-sand-200 space-y-1.5">
+        <!-- Item details injected here -->
+      </div>
+
+      <!-- Requirements / Shipping Notes -->
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="orderNotesLabel">تفاصيل المشروع أو عنوان التوصيل داخل مصر:</label>
+        <textarea id="checkout-notes" rows="2" class="w-full p-3 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-nile-900" placeholder="اكتب مواصفات العمل المطلوب أو عنوان الشحن بالتفصيل..."></textarea>
+      </div>
+
+      <!-- Egyptian Payment Gateways -->
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-2" data-i18n="selectPaymentLabel">اختر وسيلة الإيداع في الضمان:</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="payment_method" value="InstaPay (إنستا باي)" checked class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-sand-200 peer-checked:border-nile-900 peer-checked:bg-nile-50 flex items-center gap-2.5 transition-all">
+              <span class="text-lg">⚡</span>
+              <div>
+                <p class="text-xs font-extrabold text-nile-900">InstaPay</p>
+                <p class="text-[11px] text-slate-500">تحويل لحظي آمن</p>
+              </div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="payment_method" value="Vodafone Cash (فودافون كاش)" class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-sand-200 peer-checked:border-nile-900 peer-checked:bg-nile-50 flex items-center gap-2.5 transition-all">
+              <span class="text-lg">📱</span>
+              <div>
+                <p class="text-xs font-extrabold text-nile-900">Vodafone Cash</p>
+                <p class="text-[11px] text-slate-500">محافظ إلكترونية</p>
+              </div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="payment_method" value="Meeza / Bank Card (بطاقة بنكية)" class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-sand-200 peer-checked:border-nile-900 peer-checked:bg-nile-50 flex items-center gap-2.5 transition-all">
+              <span class="text-lg">💳</span>
+              <div>
+                <p class="text-xs font-extrabold text-nile-900">Meeza / Visa</p>
+                <p class="text-[11px] text-slate-500">بطاقات الدفع المصرية</p>
+              </div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="payment_method" value="Fawry Pay (فوري)" class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-sand-200 peer-checked:border-nile-900 peer-checked:bg-nile-50 flex items-center gap-2.5 transition-all">
+              <span class="text-lg">🏪</span>
+              <div>
+                <p class="text-xs font-extrabold text-nile-900">Fawry (فوري)</p>
+                <p class="text-[11px] text-slate-500">كود دفع نقدي</p>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 flex items-start gap-2">
+        <span class="font-bold">🔒</span>
+        <span data-i18n="escrowGuaranteeMsg">لن يتم تحويل أي مبلغ للبائع إلا بعد قيامك بتأكيد استلام العمل الرقمي أو المنتج اليدوي بحالة ممتازة.</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeModal('checkout-modal')" class="px-4 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-slate-700 font-bold text-sm cursor-pointer" data-i18n="cancelBtn">إلغاء</button>
+        <button onclick="confirmEscrowOrder()" class="px-5 py-2.5 rounded-xl bg-nile-900 hover:bg-nile-800 text-white font-bold text-sm shadow-md cursor-pointer" data-i18n="confirmDepositBtn">تأكيد وإيداع في الضمان</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD NEW LISTING MODAL ==================== -->
+  <div id="new-listing-modal" class="fixed inset-0 z-50 hidden bg-nile-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sand-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+        <h3 class="font-extrabold text-lg text-nile-900" data-i18n="newListingTitle">أضف خدمة عمل حر أو منتج يدوي مصري</h3>
+        <button onclick="closeModal('new-listing-modal')" class="w-8 h-8 rounded-full hover:bg-sand-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="listingTypeLabel">نوع العرض</label>
+          <select id="new-type" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200 font-semibold">
+            <option value="remote">💻 خدمة عمل حر عن بُعد (برمجة، تصميم، تسويق...)</option>
+            <option value="handmade">🏺 منتج يدوي / منزلي (خزف، تطريز، مأكولات بيتي...)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="listingTitleLabel">عنوان الخدمة أو المنتج</label>
+          <input type="text" id="new-title" placeholder="مثال: تصميم هوية بصرية كاملة أو طقم فخار يدوي من الفيوم" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sellerNameLabel">اسم المستقل / الحرفي</label>
+            <input type="text" id="new-seller" placeholder="مثال: سارة محمود" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="govLabel">المحافظة</label>
+            <select id="new-gov" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200">
+              <option value="القاهرة">القاهرة</option>
+              <option value="الجيزة">الجيزة</option>
+              <option value="الإسكندرية">الإسكندرية</option>
+              <option value="الفيوم">الفيوم</option>
+              <option value="أسوان">أسوان</option>
+              <option value="شمال سيناء">شمال سيناء</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="priceLabel">السعر (بالجنيه المصري)</label>
+            <input type="number" id="new-price" placeholder="1500" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="deliveryDaysLabel">مدة التنفيذ / التوصيل (أيام)</label>
+            <input type="number" id="new-days" placeholder="4" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeModal('new-listing-modal')" class="px-4 py-2 rounded-xl bg-sand-100 text-slate-700 font-bold text-sm cursor-pointer" data-i18n="cancelBtn">إلغاء</button>
+        <button onclick="submitNewListing()" class="px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm cursor-pointer" data-i18n="publishListingBtn">نشر في السوق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PAYOUT WITHDRAWAL MODAL ==================== -->
+  <div id="payout-modal" class="fixed inset-0 z-50 hidden bg-nile-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sand-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+        <h3 class="font-extrabold text-lg text-nile-900" data-i18n="payoutModalTitle">سحب الأرباح من محفظة حِرفة</h3>
+        <button onclick="closeModal('payout-modal')" class="w-8 h-8 rounded-full hover:bg-sand-100 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="payoutMethodLabel">وسيلة الاستلام</label>
+          <select id="payout-method" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200 font-semibold">
+            <option value="InstaPay (إنستا باي)">⚡ InstaPay (تحويل فوري بالـ IPA أو رقم الهاتف)</option>
+            <option value="Vodafone Cash (فودافون كاش)">📱 Vodafone Cash / محفظة إلكترونية</option>
+            <option value="تحويل بنكي (IBAN)">🏦 تحويل بنكي محلي (البنك الأهلي / CIB / بنك مصر)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="payoutAccountLabel">عنوان InstaPay أو رقم المحفظة</label>
+          <input type="text" id="payout-account" placeholder="username@instapay أو 010xxxxxxxx" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="payoutAmountLabel">المبلغ المراد سحبه (ج.م)</label>
+          <input type="number" id="payout-amount" value="2000" class="w-full p-2.5 rounded-xl bg-sand-50 border border-sand-200 font-bold" />
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeModal('payout-modal')" class="px-4 py-2 rounded-xl bg-sand-100 text-slate-700 font-bold text-sm cursor-pointer" data-i18n="cancelBtn">إلغاء</button>
+        <button onclick="processPayout()" class="px-5 py-2 rounded-xl bg-nile-900 hover:bg-nile-800 text-white font-bold text-sm cursor-pointer" data-i18n="confirmPayoutBtn">تأكيد السحب الفوري</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 start-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Footer -->
+  <footer class="bg-nile-950 text-sand-300 border-t border-nile-800 mt-12 py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <span class="hirfa-brush-word text-2xl text-white">حِرفة</span>
+        <span class="text-sand-300 font-bold">مصرية • Hirfa SaaS</span>
+        <span class="text-sand-300/70" data-i18n="footerRights">© 2026 جميع الحقوق محفوظة — نظام ضمان المدفوعات للعمل الحر والحرف اليدوية في مصر.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="px-2.5 py-1 rounded-lg bg-nile-900 border border-nile-700 text-emerald-400 font-semibold">Escrow Protected 🇪🇬</span>
+        <span data-i18n="commissionFooter">عمولة المنصة: 10% فقط عند إتمام التسليم</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION STATE & LOGIC ==================== -->
+  <script>
+    // 1. Bilingual Dictionary (Arabic Primary + English Toggle)
+    const i18n = {
+      ar: {
+        topTrustBanner: "نظام الضمان المالي من حِرفة: أموالك محفوظة بأمان ولا تُحوَّل للبائع إلا بعد استلامك وموافقتك الكاملة.",
+        paymentBadges: "وسائل الدفع المعتمدة: إنستا باي • فودافون كاش • فوري • ميزة",
+        brandTagline: "سوق العمل الحر والحرف اليدوية الآمن",
+        viewAs: "وضع العرض:",
+        roleClient: "عميل / شركة",
+        roleSeller: "مستقل / حرفي",
+        roleAdmin: "إدارة الضمان",
+        tabMarketplace: "تصفح السوق",
         tabWorkspace: "غرفة الضمان والطلبات",
         tabWallet: "المحفظة المالية وسحب الأرباح",
         replayLogoBtn: "حركة الشعار",
         heroPill: "منصة مصرية 100% لتمكين الكفاءات الرقمية والحرفيين",
         heroTitle: "وظّف أفضل المستقلين المصريين، واقتنِ أرقى الحرف اليدوية الأصيلة بأمان تام.",
-<!-- ... existing code ... -->
+        heroSubtitle: "نربط الشركات والعملاء بأمهر المبرمجين والمصممين عن بُعد، إلى جانب أصحاب الحرف اليدوية والمشاريع المنزلية من أسوان للإسكندرية — مع نظام ضمان مالي يحفظ حقك حتى الاستلام.",
+        ctaExplore: "استكشف الخدمات والمنتجات",
+        ctaPostListing: "+ أضف خدمتك أو منتجك اليدوي",
+        escrowBoxTitle: "كيف يحميك نظام الضمان في حِرفة؟",
+        step1Title: "إيداع المبلغ في خزينة الضمان",
+        step1Desc: "يدفع العميل عبر إنستا باي أو البطاقة وتُحجز القيمة لدى حِرفة.",
+        step2Title: "التنفيذ الرقمي أو الشحن للمنزل",
+        step2Desc: "يبدأ المستقل العمل أو يشحن الحرفي المنتج اليدوي مع رقم تتبع.",
+        step3Title: "التأكيد وتحرير المستحقات فوراً",
+        step3Desc: "عند موافقة العميل، تُحوَّل الأرباح لمحفظة البائع للسحب الفوري.",
+        catAll: "الكل",
+        catRemote: "خدمات العمل الحر عن بُعد",
+        catHandmade: "الحرف اليدوية والمنتجات المنزلية",
+        allGovs: "كل المحافظات المصرية",
+        workspaceTitle: "غرفة الضمان المالي وإدارة الطلبات",
+        workspaceSubtitle: "تابع حالة المبالغ المحتجزة في الضمان، تسليم الملفات أو الشحنات، وتحرير المستحقات بأمان.",
+        totalInEscrowLabel: "إجمالي المبالغ قيد الضمان حالياً",
+        withdrawableBalance: "الرصيد المتاح للسحب الفوري",
+        afterCommissionNote: "صافي الأرباح بعد خصم عمولة المنصة (10%)",
+        pendingEscrowBalance: "أرباح معلقة في خزينة الضمان",
+        pendingEscrowNote: "تُضاف تلقائياً لرصيدك المتاح فور تأكيد العملاء للاستلام",
+        instantPayoutTitle: "سحب الأرباح داخل مصر",
+        payoutMethodsList: "إنستا باي (InstaPay) • فودافون كاش • تحويل بنكي",
+        requestPayoutBtn: "طلب سحب الرصيد الآن",
+        ledgerTitle: "سجل المعاملات المالية والضمان",
+        currencyNote: "جميع المبالغ بالجنيه المصري (EGP)",
+        colRef: "رقم المرجع",
+        colDesc: "البيان",
+        colMethod: "وسيلة الدفع / السحب",
+        colStatus: "حالة الضمان",
+        colAmount: "صافي المبلغ",
+        checkoutModalTitle: "إتمام الطلب عبر خزينة ضمان حِرفة",
+        orderNotesLabel: "تفاصيل المشروع أو عنوان التوصيل داخل مصر:",
+        selectPaymentLabel: "اختر وسيلة الإيداع في الضمان:",
+        escrowGuaranteeMsg: "لن يتم تحويل أي مبلغ للبائع إلا بعد قيامك بتأكيد استلام العمل الرقمي أو المنتج اليدوي بحالة ممتازة.",
+        cancelBtn: "إلغاء",
+        confirmDepositBtn: "تأكيد وإيداع في الضمان",
+        newListingTitle: "أضف خدمة عمل حر أو منتج يدوي مصري",
+        listingTypeLabel: "نوع العرض",
+        listingTitleLabel: "عنوان الخدمة أو المنتج",
+        sellerNameLabel: "اسم المستقل / الحرفي",
+        govLabel: "المحافظة",
+        priceLabel: "السعر (بالجنيه المصري)",
+        deliveryDaysLabel: "مدة التنفيذ / التوصيل (أيام)",
+        publishListingBtn: "نشر في السوق",
+        payoutModalTitle: "سحب الأرباح من محفظة حِرفة",
+        payoutMethodLabel: "وسيلة الاستلام",
+        payoutAccountLabel: "عنوان InstaPay أو رقم المحفظة",
+        payoutAmountLabel: "المبلغ المراد سحبه (ج.م)",
+        confirmPayoutBtn: "تأكيد السحب الفوري",
+        footerRights: "© 2026 جميع الحقوق محفوظة — نظام ضمان المدفوعات للعمل الحر والحرف اليدوية في مصر.",
+        commissionFooter: "عمولة المنصة: 10% فقط عند إتمام التسليم"
+      },
+      en: {
+        topTrustBanner: "Hirfa Escrow Protection: Buyer funds are safely locked and only released to the seller after full delivery approval.",
+        paymentBadges: "Supported Rails: InstaPay • Vodafone Cash • Fawry • Meeza",
+        brandTagline: "Escrow Remote Work & Handmade Marketplace",
+        viewAs: "View As:",
+        roleClient: "Client / Company",
+        roleSeller: "Freelancer / Artisan",
+        roleAdmin: "Escrow Admin",
+        tabMarketplace: "Marketplace",
         tabWorkspace: "Escrow Workspace & Orders",
         tabWallet: "Wallet & Payouts",
         replayLogoBtn: "Replay Logo",
         heroPill: "100% Egyptian SaaS Empowering Digital Talent & Local Artisans",
         heroTitle: "Hire top Egyptian freelancers & buy authentic handmade crafts with total escrow security.",
-<!-- ... existing code ... -->
-      // 12. Replay Brush Logo Animation smoothly
-      function replayLogoAnimation(containerId) {
-        const el = document.getElementById(containerId);
-        if (!el) return;
-        el.classList.remove('logo-animate');
-        void el.offsetWidth; // Force reflow to restart CSS keyframe animations cleanly
-        el.classList.add('logo-animate');
+        heroSubtitle: "Connecting companies and buyers with remote software developers, designers, and home-based artisans across Egypt — backed by milestone & delivery escrow protection.",
+        ctaExplore: "Explore Services & Crafts",
+        ctaPostListing: "+ List Your Service or Craft",
+        escrowBoxTitle: "How Hirfa Escrow Protects Both Sides",
+        step1Title: "1. Funds Locked in Hirfa Escrow",
+        step1Desc: "Client pays via InstaPay or card; funds are secured in escrow.",
+        step2Title: "2. Remote Work or Home Delivery",
+        step2Desc: "Freelancer delivers files or artisan ships product with tracking.",
+        step3Title: "3. Approval & Instant Release",
+        step3Desc: "Once buyer confirms satisfaction, net earnings unlock for payout.",
+        catAll: "All Listings",
+        catRemote: "Remote Freelance Services",
+        catHandmade: "Handmade & Home Products",
+        allGovs: "All Egyptian Governorates",
+        workspaceTitle: "Escrow Workspace & Order Lifecycle",
+        workspaceSubtitle: "Track locked escrow funds, submitted deliverables or shipments, and release payments securely.",
+        totalInEscrowLabel: "Total Funds Currently Held in Escrow",
+        withdrawableBalance: "Available for Instant Payout",
+        afterCommissionNote: "Net earnings after 10% platform escrow fee",
+        pendingEscrowBalance: "Pending in Escrow Vault",
+        pendingEscrowNote: "Automatically unlocks once buyers confirm delivery",
+        instantPayoutTitle: "Local Egyptian Payouts",
+        payoutMethodsList: "InstaPay • Vodafone Cash • Local Bank Transfer",
+        requestPayoutBtn: "Withdraw Funds Now",
+        ledgerTitle: "Escrow & Payout Transaction Ledger",
+        currencyNote: "All amounts in Egyptian Pounds (EGP)",
+        colRef: "Reference",
+        colDesc: "Description",
+        colMethod: "Payment / Payout Rail",
+        colStatus: "Escrow Status",
+        colAmount: "Net Amount",
+        checkoutModalTitle: "Secure Escrow Checkout",
+        orderNotesLabel: "Project Brief or Egyptian Delivery Address:",
+        selectPaymentLabel: "Choose Escrow Deposit Method:",
+        escrowGuaranteeMsg: "Zero funds are transferred to the seller until you inspect and approve the completed work or handmade item.",
+        cancelBtn: "Cancel",
+        confirmDepositBtn: "Deposit into Escrow",
+        newListingTitle: "Add Remote Service or Handmade Product",
+        listingTypeLabel: "Category Type",
+        listingTitleLabel: "Service or Product Title",
+        sellerNameLabel: "Freelancer / Artisan Name",
+        govLabel: "Governorate",
+        priceLabel: "Price (EGP)",
+        deliveryDaysLabel: "Delivery Time (Days)",
+        publishListingBtn: "Publish to Marketplace",
+        payoutModalTitle: "Withdraw Earnings from Hirfa Wallet",
+        payoutMethodLabel: "Payout Method",
+        payoutAccountLabel: "InstaPay Address (IPA) or Wallet Number",
+        payoutAmountLabel: "Amount to Withdraw (EGP)",
+        confirmPayoutBtn: "Confirm Instant Payout",
+        footerRights: "© 2026 Hirfa Egypt — Escrow SaaS for Remote Work & Handmade Crafts.",
+        commissionFooter: "Platform Fee: 10% only upon successful delivery"
       }
+    };
+
+    // 2. Seed Data: Egyptian Remote Freelancers & Handmade Artisans
+    let listings = [
+      {
+        id: "LST-101",
+        type: "remote",
+        titleAr: "تطوير متجر إلكتروني متكامل بـ Next.js وربط بوابات الدفع المصرية",
+        titleEn: "Full-Stack E-Commerce Development with Egyptian Payment Gateways",
+        sellerAr: "م. أحمد عبد الرحمن",
+        sellerEn: "Eng. Ahmed Abdelrahman",
+        roleBadgeAr: "مطور برمجيات أول • 48 مشروع",
+        roleBadgeEn: "Senior Full-Stack Dev • 48 Projects",
+        gov: "القاهرة",
+        price: 4500,
+        days: 7,
+        rating: 4.9,
+        reviews: 42,
+        verified: true,
+        accent: "from-nile-900 to-nile-700",
+        icon: "💻"
+      },
+      {
+        id: "LST-102",
+        type: "handmade",
+        titleAr: "طقم أواني خزفية مرسومة يدوياً من ورش قرية تونس بالفيوم",
+        titleEn: "Hand-Painted Ceramic Dinnerware Set from Tunis Village, Faiyum",
+        sellerAr: "ورشة الحاج محمود للفخار",
+        sellerEn: "Hajj Mahmoud Pottery Studio",
+        roleBadgeAr: "حرفي معتمد • شحن لجميع المحافظات",
+        roleBadgeEn: "Verified Artisan • Nationwide Shipping",
+        gov: "الفيوم",
+        price: 1250,
+        days: 4,
+        rating: 5.0,
+        reviews: 67,
+        verified: true,
+        accent: "from-terracotta-600 to-terracotta-400",
+        icon: "🏺"
+      },
+      {
+        id: "LST-103",
+        type: "remote",
+        titleAr: "تصميم هوية بصرية كاملة وتجربة مستخدم UI/UX للشركات الناشئة",
+        titleEn: "Complete Brand Identity & UI/UX Design for SaaS & Startups",
+        sellerAr: "نورهان طارق",
+        sellerEn: "Nourhan Tarek",
+        roleBadgeAr: "مصممة منتجات رقمية • 35 مشروع",
+        roleBadgeEn: "Product Designer • 35 Projects",
+        gov: "الإسكندرية",
+        price: 3200,
+        days: 5,
+        rating: 4.9,
+        reviews: 31,
+        verified: true,
+        accent: "from-nile-800 to-teal-700",
+        icon: "🎨"
+      },
+      {
+        id: "LST-104",
+        type: "handmade",
+        titleAr: "شال سيناوي مطرز يدوياً بخيوط الحرير الطبيعي والتراث البدوي",
+        titleEn: "Hand-Embroidered North Sinai Silk Shawl with Bedouin Motifs",
+        sellerAr: "جمعية سيدات العريش للحرف",
+        sellerEn: "Arish Women's Craft Collective",
+        roleBadgeAr: "مشروع منزلي • 94 طلب مكتمل",
+        roleBadgeEn: "Home Collective • 94 Completed Orders",
+        gov: "شمال سيناء",
+        price: 950,
+        days: 5,
+        rating: 4.9,
+        reviews: 88,
+        verified: true,
+        accent: "from-amber-700 to-terracotta-500",
+        icon: "🧵"
+      },
+      {
+        id: "LST-105",
+        type: "handmade",
+        titleAr: "بوكس مخبوزات وفطير مشلتت فلاحي بالسمن البلدي (تحضير طازج)",
+        titleEn: "Fresh Homemade Egyptian Feteer Meshaltet & Village Bakery Box",
+        sellerAr: "مطبخ أم كريم البيتي",
+        sellerEn: "Om Kareem Home Kitchen",
+        roleBadgeAr: "مطبخ منزلي مرخص • توصيل مبرد",
+        roleBadgeEn: "Certified Home Kitchen • Chilled Delivery",
+        gov: "المنوفية",
+        price: 650,
+        days: 2,
+        rating: 4.8,
+        reviews: 112,
+        verified: true,
+        accent: "from-yellow-700 to-amber-600",
+        icon: "🥧"
+      },
+      {
+        id: "LST-106",
+        type: "remote",
+        titleAr: "كتابة محتوى تسويقي SEO وإدارة حملات إعلانية للسوق المصري والخليجي",
+        titleEn: "Arabic SEO Copywriting & Performance Ad Campaigns (Egypt & GCC)",
+        sellerAr: "كريم مصطفى",
+        sellerEn: "Kareem Mostafa",
+        roleBadgeAr: "خبير تسويق رقمي • 61 مشروع",
+        roleBadgeEn: "Growth Marketer • 61 Projects",
+        gov: "الجيزة",
+        price: 1800,
+        days: 3,
+        rating: 4.8,
+        reviews: 54,
+        verified: true,
+        accent: "from-slate-800 to-nile-900",
+        icon: "✍️"
+      }
+    ];
+
+    // 3. Seed Escrow Orders
+    let orders = [
+      {
+        id: "ESC-8921",
+        listingTitleAr: "تطوير متجر إلكتروني متكامل بـ Next.js وربط بوابات الدفع المصرية",
+        listingTitleEn: "Full-Stack E-Commerce Development with Egyptian Payment Gateways",
+        type: "remote",
+        clientName: "شركة النيل للتجارة الرقمية",
+        sellerName: "م. أحمد عبد الرحمن",
+        amount: 4500,
+        paymentMethod: "InstaPay (إنستا باي)",
+        status: "delivered", // funded | in_progress | delivered | completed | disputed
+        notes: "مطلوب ربط بوابة الدفع وتفعيل لوحة تحكم الطلبات باللغة العربية.",
+        deliveryProof: "تم رفع الكود المصدري ورابط المعاينة المباشرة مع توثيق الـ API.",
+        createdAt: "منذ يومين"
+      },
+      {
+        id: "ESC-8924",
+        listingTitleAr: "طقم أواني خزفية مرسومة يدوياً من ورش قرية تونس بالفيوم",
+        listingTitleEn: "Hand-Painted Ceramic Dinnerware Set from Tunis Village, Faiyum",
+        type: "handmade",
+        clientName: "د. ليلى الشاذلي",
+        sellerName: "ورشة الحاج محمود للفخار",
+        amount: 1250,
+        paymentMethod: "Vodafone Cash (فودافون كاش)",
+        status: "in_progress",
+        notes: "تغليف آمن ضد الكسر — التوصيل إلى المعادي، القاهرة.",
+        deliveryProof: "",
+        createdAt: "منذ 5 ساعات"
+      },
+      {
+        id: "ESC-8919",
+        listingTitleAr: "تصميم هوية بصرية كاملة وتجربة مستخدم UI/UX للشركات الناشئة",
+        listingTitleEn: "Complete Brand Identity & UI/UX Design for SaaS & Startups",
+        type: "remote",
+        clientName: "منصة كِفاء التعليمية",
+        sellerName: "نورهان طارق",
+        amount: 1700,
+        paymentMethod: "Meeza / Bank Card (بطاقة بنكية)",
+        status: "funded",
+        notes: "تصميم الشعار ودليل الهوية و 8 شاشات تطبيق موبايل.",
+        deliveryProof: "",
+        createdAt: "اليوم"
+      }
+    ];
+
+    // 4. Seller Wallet & Ledger State
+    let walletAvailable = 4850;
+    let ledgerTransactions = [
+      {
+        ref: "TRX-5041",
+        descAr: "تحرير ضمان طلب #ESC-8890 (تصميم موقع شركة عقارية)",
+        descEn: "Escrow Release #ESC-8890 (Real Estate Website Design)",
+        method: "Escrow Release → Wallet",
+        status: "completed",
+        amount: "+3,600 ج.م",
+        positive: true
+      },
+      {
+        ref: "TRX-5038",
+        descAr: "سحب أرباح فوري إلى حساب إنستا باي",
+        descEn: "Instant Payout to InstaPay Account",
+        method: "InstaPay (ahmed@instapay)",
+        status: "paid_out",
+        amount: "-1,500 ج.م",
+        positive: false
+      },
+      {
+        ref: "TRX-5032",
+        descAr: "تحرير ضمان طلب #ESC-8874 (شحن مشغولات يدوية - أسوان)",
+        descEn: "Escrow Release #ESC-8874 (Nubian Handmade Crafts)",
+        method: "Escrow Release → Wallet",
+        status: "completed",
+        amount: "+2,750 ج.م",
+        positive: true
+      }
+    ];
+
+    let currentLang = "ar";
+    let currentRole = "client"; // client | seller | admin
+    let activeCategory = "all";
+    let selectedCheckoutListing = null;
+
+    // 5. Language Switcher
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("lang-toggle-label").textContent = currentLang === "ar" ? "English" : "العربية";
+      applyTranslations();
+      renderListings();
+      renderOrders();
+      renderWallet();
+      updateRoleUI();
+    }
+
+    function applyTranslations() {
+      const dict = i18n[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.placeholder = currentLang === "ar"
+          ? "ابحث عن خدمة، خزف، برمجة..."
+          : "Search services, pottery, coding...";
+      }
+    }
+
+    // 6. Role Switcher (Client vs Freelancer/Artisan vs Escrow Admin)
+    function setRole(role) {
+      currentRole = role;
+      document.querySelectorAll(".role-btn").forEach(btn => {
+        btn.classList.remove("bg-nile-900", "text-white", "shadow-sm");
+        btn.classList.add("text-slate-600");
+      });
+      const activeBtn = document.getElementById(`role-btn-${role}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-nile-900", "text-white", "shadow-sm");
+        activeBtn.classList.remove("text-slate-600");
+      }
+      updateRoleUI();
+      renderOrders();
+      showToast(
+        currentLang === "ar"
+          ? `تم التبديل إلى وضع: ${getRoleLabel(role)}`
+          : `Switched view to: ${getRoleLabel(role)}`,
+        "info"
+      );
+    }
+
+    function getRoleLabel(role) {
+      if (currentLang === "ar") {
+        return role === "client" ? "عميل / شركة" : role === "seller" ? "مستقل / حرفي" : "إدارة الضمان المالي";
+      }
+      return role === "client" ? "Client / Company" : role === "seller" ? "Freelancer / Artisan" : "Escrow Admin";
+    }
+
+    function updateRoleUI() {
+      const badge = document.getElementById("role-indicator-badge");
+      if (badge) {
+        badge.textContent = currentLang === "ar"
+          ? `وضع العرض: ${getRoleLabel(currentRole)}`
+          : `Active Role: ${getRoleLabel(currentRole)}`;
+      }
+    }
+
+    // 7. Navigation Tab Switcher
+    function switchMainTab(tab) {
+      ["marketplace", "workspace", "wallet"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add("hidden");
+        const navBtn = document.getElementById(`nav-tab-${t}`);
+        navBtn.classList.remove("bg-terracotta-500", "text-white", "shadow-sm");
+        navBtn.classList.add("text-slate-700", "hover:bg-sand-100");
+      });
+      document.getElementById(`view-${tab}`).classList.remove("hidden");
+      const activeNav = document.getElementById(`nav-tab-${tab}`);
+      activeNav.classList.add("bg-terracotta-500", "text-white", "shadow-sm");
+      activeNav.classList.remove("text-slate-700", "hover:bg-sand-100");
+    }
+
+    // 8. Marketplace Filtering & Rendering
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+        btn.classList.remove("bg-nile-900", "text-white");
+        btn.classList.add("bg-sand-100", "text-slate-700");
+      });
+      const activeBtn = document.getElementById(`cat-btn-${cat}`);
+      activeBtn.classList.add("bg-nile-900", "text-white");
+      activeBtn.classList.remove("bg-sand-100", "text-slate-700");
+      renderListings();
+    }
+
+    function renderListings() {
+      const grid = document.getElementById("listings-grid");
+      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const gov = document.getElementById("gov-filter")?.value || "all";
+
+      const filtered = listings.filter(item => {
+        const matchCat = activeCategory === "all" || item.type === activeCategory;
+        const matchGov = gov === "all" || item.gov === gov;
+        const textPool = `${item.titleAr} ${item.titleEn} ${item.sellerAr} ${item.sellerEn} ${item.gov}`.toLowerCase();
+        const matchQuery = !query || textPool.includes(query);
+        return matchCat && matchGov && matchQuery;
+      });
+
+      document.getElementById("cat-btn-all").textContent = currentLang === "ar"
+        ? `الكل (${listings.length})`
+        : `All (${listings.length})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-sand-200">
+            <p class="text-lg font-bold text-nile-900">${currentLang === "ar" ? "لا توجد نتائج مطابقة لبحثك" : "No matching services or crafts found"}</p>
+            <p class="text-sm text-slate-500 mt-1">${currentLang === "ar" ? "جرّب تغيير المحافظة أو كلمات البحث." : "Try adjusting your filters or search keywords."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const title = currentLang === "ar" ? item.titleAr : item.titleEn;
+        const seller = currentLang === "ar" ? item.sellerAr : item.sellerEn;
+        const badge = currentLang === "ar" ? item.roleBadgeAr : item.roleBadgeEn;
+        const typeLabel = item.type === "remote"
+          ? (currentLang === "ar" ? "عمل حر عن بُعد" : "Remote Work")
+          : (currentLang === "ar" ? "حرفة يدوية / منزلي" : "Handmade Craft");
+        const orderBtnLabel = currentLang === "ar" ? "اطلب بضمان حِرفة" : "Order via Escrow";
+        const daysLabel = currentLang === "ar" ? `${item.days} أيام` : `${item.days} days`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-sand-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+            <!-- Visual Header Card -->
+            <div class="h-36 bg-gradient-to-br ${item.accent} p-5 text-white relative flex flex-col justify-between overflow-hidden">
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-black/25 backdrop-blur-sm border border-white/15">
+                  ${item.icon} ${typeLabel}
+                </span>
+                <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/15 backdrop-blur-sm flex items-center gap-1">
+                  📍 ${item.gov}
+                </span>
+              </div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-0.5 rounded-lg">
+                  🛡️ ${currentLang === "ar" ? "مشمول بالضمان المالي" : "Escrow Protected"}
+                </span>
+                <span class="text-xs font-bold text-gold-100">★ ${item.rating} (${item.reviews})</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <h3 class="font-extrabold text-base text-nile-950 leading-snug group-hover:text-terracotta-600 transition-colors">
+                  ${title}
+                </h3>
+                <div class="flex items-center gap-2.5 pt-1">
+                  <div class="w-8 h-8 rounded-full bg-sand-200 text-nile-900 font-extrabold text-xs flex items-center justify-center shrink-0">
+                    ${seller.charAt(0)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-800 truncate flex items-center gap-1">
+                      ${seller}
+                      <span class="text-emerald-600" title="هوية موثقة">✔</span>
+                    </p>
+                    <p class="text-[11px] text-slate-500 truncate">${badge}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price & Action Footer -->
+              <div class="pt-3 border-t border-sand-100 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[11px] text-slate-400 font-semibold">${currentLang === "ar" ? "مدة التسليم:" : "Delivery:"} <span class="text-slate-700">${daysLabel}</span></p>
+                  <p class="text-lg font-extrabold text-nile-900">${item.price.toLocaleString()} <span class="text-xs font-bold text-slate-500">${currentLang === "ar" ? "ج.م" : "EGP"}</span></p>
+                </div>
+                <button onclick="openCheckoutModal('${item.id}')" class="px-4 py-2.5 rounded-xl bg-nile-900 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer">
+                  ${orderBtnLabel}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 9. Escrow Checkout Flow
+    function openCheckoutModal(listingId) {
+      const item = listings.find(l => l.id === listingId);
+      if (!item) return;
+      selectedCheckoutListing = item;
+      const title = currentLang === "ar" ? item.titleAr : item.titleEn;
+      const seller = currentLang === "ar" ? item.sellerAr : item.sellerEn;
+
+      document.getElementById("checkout-item-summary").innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold text-terracotta-600">${item.type === "remote" ? "💻 خدمة عمل حر" : "🏺 منتج حرفي / منزلي"} • ${item.gov}</span>
+            <h4 class="font-extrabold text-sm text-nile-900 mt-0.5">${title}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">${currentLang === "ar" ? "مقدم الخدمة:" : "Seller:"} <strong class="text-slate-700">${seller}</strong></p>
+          </div>
+          <div class="text-end shrink-0">
+            <p class="text-xs text-slate-400">${currentLang === "ar" ? "قيمة الضمان" : "Escrow Amount"}</p>
+            <p class="text-lg font-extrabold text-nile-900">${item.price.toLocaleString()} ج.م</p>
+          </div>
+        </div>
+      `;
+      document.getElementById("checkout-notes").value = "";
+      document.getElementById("checkout-modal").classList.remove("hidden");
+    }
+
+    function confirmEscrowOrder() {
+      if (!selectedCheckoutListing) return;
+      const notes = document.getElementById("checkout-notes").value.trim() ||
+        (currentLang === "ar" ? "تنفيذ حسب المواصفات القياسية المتفق عليها." : "Standard delivery per listing specifications.");
+      const paymentEl = document.querySelector('input[name="payment_method"]:checked');
+      const paymentMethod = paymentEl ? paymentEl.value : "InstaPay (إنستا باي)";
+
+      const newOrder = {
+        id: `ESC-${Math.floor(1000 + Math.random() * 9000)}`,
+        listingTitleAr: selectedCheckoutListing.titleAr,
+        listingTitleEn: selectedCheckoutListing.titleEn,
+        type: selectedCheckoutListing.type,
+        clientName: currentLang === "ar" ? "شركة المستقبل المصرية (أنت)" : "Future Egypt Co. (You)",
+        sellerName: selectedCheckoutListing.sellerAr,
+        amount: selectedCheckoutListing.price,
+        paymentMethod,
+        status: "funded",
+        notes,
+        deliveryProof: "",
+        createdAt: currentLang === "ar" ? "الآن" : "Just now"
+      };
+
+      orders.unshift(newOrder);
+      closeModal("checkout-modal");
+      renderOrders();
+      renderWallet();
+      switchMainTab("workspace");
+      showToast(
+        currentLang === "ar"
+          ? `تم إيداع ${newOrder.amount.toLocaleString()} ج.م في خزينة الضمان بنجاح (${newOrder.id})`
+          : `Deposited ${newOrder.amount.toLocaleString()} EGP into Escrow (${newOrder.id})`,
+        "success"
+      );
+    }
+
+    // 10. Escrow Workspace & Lifecycle Actions
+    function renderOrders() {
+      const container = document.getElementById("orders-list");
+      const activeEscrowTotal = orders
+        .filter(o => o.status !== "completed")
+        .reduce((sum, o) => sum + o.amount, 0);
+
+      document.getElementById("workspace-total-escrow").textContent = `${activeEscrowTotal.toLocaleString()} ${currentLang === "ar" ? "ج.م" : "EGP"}`;
+      document.getElementById("active-orders-badge").textContent = orders.filter(o => o.status !== "completed").length;
+
+      container.innerHTML = orders.map(order => {
+        const title = currentLang === "ar" ? order.listingTitleAr : order.listingTitleEn;
+        const statusMeta = getStatusBadge(order.status);
+        const actionButtons = getRoleActionButtons(order);
+
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sand-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-sand-100 pb-4">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-nile-900 text-white text-xs font-extrabold">${order.id}</span>
+                  <span class="px-3 py-0.5 rounded-full text-xs font-bold ${statusMeta.classes}">${statusMeta.label}</span>
+                  <span class="text-xs text-slate-400">• ${order.createdAt}</span>
+                </div>
+                <h3 class="font-extrabold text-base sm:text-lg text-nile-950 pt-1">${title}</h3>
+                <p class="text-xs text-slate-500">
+                  ${currentLang === "ar" ? "المشتري:" : "Client:"} <strong class="text-slate-700">${order.clientName}</strong>
+                  <span class="mx-1.5">|</span>
+                  ${currentLang === "ar" ? "البائع:" : "Seller:"} <strong class="text-slate-700">${order.sellerName}</strong>
+                  <span class="mx-1.5">|</span>
+                  ${currentLang === "ar" ? "وسيلة الدفع:" : "Rail:"} <strong class="text-nile-800">${order.paymentMethod}</strong>
+                </p>
+              </div>
+              <div class="text-end bg-sand-50 px-4 py-2.5 rounded-2xl border border-sand-200">
+                <p class="text-[11px] text-slate-500 font-semibold">${currentLang === "ar" ? "المبلغ المؤمَّن" : "Escrow Locked"}</p>
+                <p class="text-xl font-extrabold text-nile-900">${order.amount.toLocaleString()} <span class="text-xs">ج.م</span></p>
+              </div>
+            </div>
+
+            <!-- Milestone Stepper Bar -->
+            <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold">
+              <div class="p-2 rounded-xl ${["funded","in_progress","delivered","completed"].includes(order.status) ? "bg-nile-900 text-white" : "bg-sand-100 text-slate-400"}">
+                1. ${currentLang === "ar" ? "حجز الضمان" : "Funded"}
+              </div>
+              <div class="p-2 rounded-xl ${["in_progress","delivered","completed"].includes(order.status) ? "bg-nile-800 text-white" : "bg-sand-100 text-slate-400"}">
+                2. ${currentLang === "ar" ? (order.type === "remote" ? "قيد التنفيذ" : "تجهيز وشحن") : "In Progress"}
+              </div>
+              <div class="p-2 rounded-xl ${["delivered","completed"].includes(order.status) ? "bg-gold-500 text-nile-950" : "bg-sand-100 text-slate-400"}">
+                3. ${currentLang === "ar" ? "تم التسليم" : "Delivered"}
+              </div>
+              <div class="p-2 rounded-xl ${order.status === "completed" ? "bg-emerald-600 text-white" : "bg-sand-100 text-slate-400"}">
+                4. ${currentLang === "ar" ? "تحرير الأرباح" : "Released"}
+              </div>
+            </div>
+
+            <!-- Notes & Delivery Proof -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200">
+                <p class="font-bold text-slate-700 mb-1">${currentLang === "ar" ? "📋 متطلبات العميل / عنوان الشحن:" : "📋 Client Brief / Shipping Info:"}</p>
+                <p class="text-slate-600">${order.notes}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl ${order.deliveryProof ? "bg-emerald-50/70 border-emerald-200" : "bg-sand-50 border-sand-200"}">
+                <p class="font-bold text-slate-700 mb-1">${currentLang === "ar" ? "📦 إثبات التسليم أو رقم التتبع:" : "📦 Delivery Proof / Tracking:"}</p>
+                <p class="text-slate-600">${order.deliveryProof || (currentLang === "ar" ? "بانتظار قيام المستقل أو الحرفي برفع التسليم..." : "Awaiting seller submission or shipment tracking...")}</p>
+              </div>
+            </div>
+
+            <!-- Role-Specific Action Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span class="text-xs text-slate-400">
+                ${currentLang === "ar"
+                  ? `صافي مستحقات البائع بعد العمولة (10%): ${(order.amount * 0.9).toLocaleString()} ج.م`
+                  : `Net Seller Payout after 10% fee: ${(order.amount * 0.9).toLocaleString()} EGP`}
+              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                ${actionButtons}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        funded: {
+          ar: "🔒 المبلغ محجوز في الضمان",
+          en: "🔒 Funds Locked in Escrow",
+          classes: "bg-nile-100 text-nile-900"
+        },
+        in_progress: {
+          ar: "⚙️ قيد التنفيذ / الشحن",
+          en: "⚙️ In Progress / Shipping",
+          classes: "bg-blue-100 text-blue-900"
+        },
+        delivered: {
+          ar: "📦 تم التسليم — بانتظار موافقة العميل",
+          en: "📦 Delivered — Awaiting Buyer Approval",
+          classes: "bg-gold-100 text-amber-900"
+        },
+        completed: {
+          ar: "✅ مكتمل وتم تحويل الأرباح للبائع",
+          en: "✅ Completed & Funds Released",
+          classes: "bg-emerald-100 text-emerald-900"
+        },
+        disputed: {
+          ar: "⚖️ نزاع قيد مراجعة إدارة حِرفة",
+          en: "⚖️ Disputed — Admin Review",
+          classes: "bg-rose-100 text-rose-900"
+        }
+      };
+      const entry = map[status] || map.funded;
+      return {
+        label: currentLang === "ar" ? entry.ar : entry.en,
+        classes: entry.classes
+      };
+    }
+
+    function getRoleActionButtons(order) {
+      if (order.status === "completed") {
+        return `<span class="text-xs font-extrabold text-emerald-700 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">✓ ${currentLang === "ar" ? "تم إغلاق الضمان وتحويل المستحقات" : "Escrow Settled"}</span>`;
+      }
+
+      if (currentRole === "seller") {
+        if (order.status === "funded") {
+          return `<button onclick="advanceOrderStatus('${order.id}', 'in_progress')" class="px-4 py-2 rounded-xl bg-nile-900 hover:bg-nile-800 text-white text-xs font-bold cursor-pointer">${currentLang === "ar" ? "بدء التنفيذ / تجهيز الشحنة" : "Start Work / Prepare Shipment"}</button>`;
+        }
+        if (order.status === "in_progress") {
+          return `<button onclick="submitSellerDelivery('${order.id}')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold cursor-pointer">${currentLang === "ar" ? "تسليم العمل / إدخال بوليصة الشحن" : "Submit Work / Add Tracking"}</button>`;
+        }
+        return `<span class="text-xs font-semibold text-slate-500">${currentLang === "ar" ? "بانتظار تأكيد العميل لتحرير الرصيد" : "Waiting for buyer release"}</span>`;
+      }
+
+      if (currentRole === "client") {
+        let btns = "";
+        if (order.status === "delivered" || order.status === "in_progress" || order.status === "funded") {
+          btns += `<button onclick="releaseEscrowFunds('${order.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer">${currentLang === "ar" ? "✓ تأكيد الاستلام وتحرير المبلغ للبائع" : "✓ Approve & Release Funds"}</button>`;
+        }
+        if (order.status !== "disputed") {
+          btns += `<button onclick="advanceOrderStatus('${order.id}', 'disputed')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">${currentLang === "ar" ? "فتح نزاع / طلب تعديل" : "Raise Dispute"}</button>`;
+        }
+        return btns;
+      }
+
+      // Admin Escrow Resolution Controls
+      if (currentRole === "admin") {
+        return `
+          <button onclick="releaseEscrowFunds('${order.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">${currentLang === "ar" ? "حكم لصالح البائع (تحرير)" : "Admin Release to Seller"}</button>
+          <button onclick="refundBuyerEscrow('${order.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer">${currentLang === "ar" ? "استرداد المبلغ للعميل" : "Refund Client"}</button>
+        `;
+      }
+      return "";
+    }
+
+    function advanceOrderStatus(orderId, nextStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = nextStatus;
+      renderOrders();
+      showToast(
+        currentLang === "ar" ? `تم تحديث حالة الطلب ${orderId}` : `Updated order ${orderId} status`,
+        "info"
+      );
+    }
+
+    function submitSellerDelivery(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = "delivered";
+      order.deliveryProof = order.type === "remote"
+        ? (currentLang === "ar" ? "تم تسليم جميع الملفات النهائية وروابط المشروع عبر غرفة حِرفة." : "All final source files and live preview links delivered.")
+        : (currentLang === "ar" ? "تم الشحن عبر بوسطة إكسبريس — رقم التتبع: BOSTA-EG-99412" : "Shipped via Bosta Express — Tracking: BOSTA-EG-99412");
+      renderOrders();
+      showToast(
+        currentLang === "ar"
+          ? `تم إرسال إشعار التسليم للعميل للطلب ${orderId}`
+          : `Delivery submitted for ${orderId}`,
+        "success"
+      );
+    }
+
+    function releaseEscrowFunds(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order || order.status === "completed") return;
+      order.status = "completed";
+      const netSellerAmount = Math.round(order.amount * 0.9);
+      walletAvailable += netSellerAmount;
+
+      ledgerTransactions.unshift({
+        ref: `TRX-${Math.floor(5050 + Math.random() * 900)}`,
+        descAr: `تحرير ضمان طلب #${order.id} (${order.listingTitleAr.slice(0, 32)}...)`,
+        descEn: `Escrow Release #${order.id} (${order.listingTitleEn.slice(0, 32)}...)`,
+        method: "Escrow Release → Wallet",
+        status: "completed",
+        amount: `+${netSellerAmount.toLocaleString()} ج.م`,
+        positive: true
+      });
+
+      renderOrders();
+      renderWallet();
+      showToast(
+        currentLang === "ar"
+          ? `تم تحرير ${netSellerAmount.toLocaleString()} ج.م إلى محفظة البائع بنجاح!`
+          : `Released ${netSellerAmount.toLocaleString()} EGP to seller wallet!`,
+        "success"
+      );
+    }
+
+    function refundBuyerEscrow(orderId) {
+      orders = orders.filter(o => o.id !== orderId);
+      renderOrders();
+      renderWallet();
+      showToast(
+        currentLang === "ar"
+          ? `تم إرجاع مبلغ الضمان للعميل وإغلاق الطلب ${orderId}`
+          : `Escrow refunded to buyer for ${orderId}`,
+        "info"
+      );
+    }
+
+    // 11. Wallet & Payouts
+    function renderWallet() {
+      const pendingTotal = orders
+        .filter(o => o.status !== "completed")
+        .reduce((sum, o) => sum + Math.round(o.amount * 0.9), 0);
+
+      document.getElementById("wallet-available").textContent = `${walletAvailable.toLocaleString()} ${currentLang === "ar" ? "ج.م" : "EGP"}`;
+      document.getElementById("wallet-pending").textContent = `${pendingTotal.toLocaleString()} ${currentLang === "ar" ? "ج.م" : "EGP"}`;
+
+      const tbody = document.getElementById("wallet-ledger-body");
+      tbody.innerHTML = ledgerTransactions.map(tx => {
+        const desc = currentLang === "ar" ? tx.descAr : tx.descEn;
+        const statusText = tx.status === "completed"
+          ? (currentLang === "ar" ? "مُحرَّر من الضمان" : "Released")
+          : (currentLang === "ar" ? "تم التحويل" : "Paid Out");
+        return `
+          <tr class="hover:bg-sand-50/70 transition-colors">
+            <td class="py-3.5 px-4 font-bold text-nile-900">${tx.ref}</td>
+            <td class="py-3.5 px-4 text-slate-700 font-medium">${desc}</td>
+            <td class="py-3.5 px-4 text-slate-500 text-xs font-semibold">${tx.method}</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${tx.positive ? "bg-emerald-100 text-emerald-800" : "bg-sand-200 text-slate-700"}">
+                ${statusText}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-end font-extrabold ${tx.positive ? "text-emerald-700" : "text-terracotta-600"}">
+              ${tx.amount}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openPayoutModal() {
+      document.getElementById("payout-amount").value = Math.min(2000, walletAvailable);
+      document.getElementById("payout-modal").classList.remove("hidden");
+    }
+
+    function processPayout() {
+      const amount = Number(document.getElementById("payout-amount").value);
+      const method = document.getElementById("payout-method").value;
+      const account = document.getElementById("payout-account").value.trim() || "user@instapay";
+
+      if (!amount || amount <= 0 || amount > walletAvailable) {
+        showToast(
+          currentLang === "ar" ? "يرجى إدخال مبلغ صحيح ضمن الرصيد المتاح." : "Enter a valid amount within available balance.",
+          "error"
+        );
+        return;
+      }
+
+      walletAvailable -= amount;
+      ledgerTransactions.unshift({
+        ref: `TRX-${Math.floor(5100 + Math.random() * 899)}`,
+        descAr: `سحب أرباح فوري (${account})`,
+        descEn: `Instant Payout (${account})`,
+        method,
+        status: "paid_out",
+        amount: `-${amount.toLocaleString()} ج.م`,
+        positive: false
+      });
+
+      closeModal("payout-modal");
+      renderWallet();
+      showToast(
+        currentLang === "ar"
+          ? `تم تحويل ${amount.toLocaleString()} ج.م بنجاح عبر ${method}`
+          : `Successfully sent ${amount.toLocaleString()} EGP via ${method}`,
+        "success"
+      );
+    }
+
+    // 12. New Listing Modal Handlers
+    function openNewListingModal() {
+      document.getElementById("new-listing-modal").classList.remove("hidden");
+    }
+
+    function submitNewListing() {
+      const type = document.getElementById("new-type").value;
+      const title = document.getElementById("new-title").value.trim();
+      const seller = document.getElementById("new-seller").value.trim();
+      const gov = document.getElementById("new-gov").value;
+      const price = Number(document.getElementById("new-price").value);
+      const days = Number(document.getElementById("new-days").value) || 3;
+
+      if (!title || !seller || !price || price <= 0) {
+        showToast(
+          currentLang === "ar" ? "يرجى استكمال جميع بيانات الخدمة أو المنتج." : "Please fill in all listing fields.",
+          "error"
+        );
+        return;
+      }
+
+      listings.unshift({
+        id: `LST-${Math.floor(200 + Math.random() * 800)}`,
+        type,
+        titleAr: title,
+        titleEn: title,
+        sellerAr: seller,
+        sellerEn: seller,
+        roleBadgeAr: type === "remote" ? "مستقل معتمد • جديد" : "حرفي معتمد • شحن لجميع المحافظات",
+        roleBadgeEn: type === "remote" ? "Verified Freelancer • New" : "Verified Artisan • Nationwide Shipping",
+        gov,
+        price,
+        days,
+        rating: 5.0,
+        reviews: 1,
+        verified: true,
+        accent: type === "remote" ? "from-nile-900 to-nile-700" : "from-terracotta-600 to-amber-600",
+        icon: type === "remote" ? "💻" : "🏺"
+      });
+
+      closeModal("new-listing-modal");
+      renderListings();
+      showToast(
+        currentLang === "ar" ? "تم نشر عرضك في سوق حِرفة بنجاح!" : "Your listing is now live on Hirfa!",
+        "success"
+      );
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    // Non-intrusive Toast Notification Helper (Never uses alert())
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bg = type === "success" ? "bg-nile-900 border-emerald-400" : type === "error" ? "bg-rose-900 border-rose-400" : "bg-slate-900 border-gold-500";
+      toast.className = `${bg} text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border-s-4 flex items-center gap-2.5 transition-all duration-300`;
+      toast.innerHTML = `<span>${type === "success" ? "✅" : type === "error" ? "⚠️" : "🛡️"}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // 13. Replay Brush Logo Animation smoothly
+    function replayLogoAnimation(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.classList.remove('logo-animate');
+      void el.offsetWidth; // Force reflow to restart CSS keyframe animations cleanly
+      el.classList.add('logo-animate');
+    }
 
     // Initialize Application on Load
     window.addEventListener('DOMContentLoaded', () => {
