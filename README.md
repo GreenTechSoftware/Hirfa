@@ -1,7 +1,7 @@
-# 🚀 MasrWork 🇪🇬
+# 🚀 Hirfa 🇪🇬
 > An AI-powered tri-party ecosystem connecting companies, freelancers, and clients for full-time, part-time, and project-based contracting in Egypt, operating entirely in Egyptian Pounds (EGP).
 
-🌐 **Live Website / Prototype:** [https://greentechsoftware.github.io/MasrWork/](https://greentechsoftware.github.io/MasrWork/)
+🌐 **Live Website / Prototype:** [https://greentechsoftware.github.io/Hirfa/](https://greentechsoftware.github.io/Hirfa/)
 
 ---
 
@@ -18,7 +18,7 @@
 ---
 
 ## 📌 1. Executive Summary
-MasrWork addresses a major friction point in the Egyptian labor market: the need for a secure, flexible, and localized contracting environment. By eliminating foreign currency exchange complexities and replacing traditional bureaucracy with **Artificial Intelligence**, the platform offers a seamless ecosystem for companies to hire talent and sell B2B/B2C services safely.
+Hirfa addresses a major friction point in the Egyptian labor market: the need for a secure, flexible, and localized contracting environment. By eliminating foreign currency exchange complexities and replacing traditional bureaucracy with **Artificial Intelligence**, the platform offers a seamless ecosystem for companies to hire talent and sell B2B/B2C services safely.
 
 ---
 
@@ -61,4 +61,4 @@ MasrWork introduces an innovative operational model designed to completely elimi
 
 ## 📄 License & Copyright
 © 2026 GreenTech Software Egypt. All rights reserved. 
-This document, the live web prototype, the UI previews, and the **MasrWork** project concepts are confidential and proprietary.
+This document, the live web prototype, the UI previews, and the **Hirfa** project concepts are confidential and proprietary.
