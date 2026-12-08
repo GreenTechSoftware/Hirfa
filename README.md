@@ -5,8 +5,6 @@
 
 ---
 
-## 🖼️ Platform UI Mockup
-![MasrWork UI Preview](1789524053885.png)
 
 ---
 
