@@ -1,1264 +1,966 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahara.ai | مهارة — من المهارة إلى الفرصة بثقة</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahara.ai (مهارة) | GreenTech Mobile Software</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome for crisp icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts: Cairo for Arabic & Inter for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        arabic: ['Cairo', 'sans-serif'],
-                        english: ['Inter', 'sans-serif'],
-                    },
                     colors: {
-                        slateDark: '#0F172A',
-                        emeraldPrimary: '#059669',
-                        emeraldVibrant: '#10B981',
-                        emeraldDeep: '#064E3B',
+                        brand: {
+                            950: '#022c22',
+                            900: '#064e3b',
+                            800: '#065f46',
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10b981',
+                            400: '#34d399',
+                            100: '#d1fae5',
+                            50:  '#ecfdf5'
+                        }
                     }
                 }
             }
-        }
+        };
     </script>
+
     <style>
-        body {
-            font-family: 'Cairo', 'Inter', sans-serif;
+        /* Unified typography across Arabic (Cairo) and English (Inter) */
+        :root {
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Inter', sans-serif;
         }
-        html[dir="ltr"] body {
-            font-family: 'Inter', 'Cairo', sans-serif;
+        html[lang="ar"] body {
+            font-family: var(--font-ar);
         }
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+        html[lang="en"] body {
+            font-family: var(--font-en);
         }
-        .hero-pattern {
-            background-color: #0F172A;
-            background-image: 
-                radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.18) 0px, transparent 50%),
-                radial-gradient(at 85% 80%, rgba(5, 150, 105, 0.22) 0px, transparent 50%);
-        }
-        .card-hover {
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        .surface-grid {
+            background-image: radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
 
-    <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
-    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-900 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
-                        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                            <path d="M16 46V20L32 34L48 20V46" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="32" cy="14" r="4.5" fill="#6EE7B7"/>
-                            <path d="M22 52H42" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Mahara<span class="text-emerald-600">.ai</span></span>
-                            <span class="text-slate-300 font-light">|</span>
-                            <span class="text-lg sm:text-xl font-bold text-emerald-800">مهارة</span>
-                        </div>
-                        <span class="text-[11px] font-medium text-slate-500 tracking-wide">GreenTech Mobile Software</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
-                    <a href="#vision" class="hover:text-emerald-600 transition-colors" data-i18n="nav_vision">الرؤية</a>
-                    <a href="#how-it-works" class="hover:text-emerald-600 transition-colors" data-i18n="nav_how">كيف تعمل</a>
-                    <a href="#talents" class="hover:text-emerald-600 transition-colors" data-i18n="nav_talents">أصحاب المهارات الموثقة</a>
-                    <a href="#trust" class="hover:text-emerald-600 transition-colors" data-i18n="nav_trust">الثقة والضمان</a>
-                    <a href="#investors" class="hover:text-emerald-600 transition-colors" data-i18n="nav_investors">للمستثمرين</a>
-                </nav>
-
-                <!-- Right Actions: Language Toggle & CTA -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <button id="langToggleBtn" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-all shadow-sm" aria-label="Switch Language">
-                        <i class="fa-solid fa-globe text-emerald-600"></i>
-                        <span id="langLabel">English</span>
-                    </button>
-
-                    <a href="#talents" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-600/20 transition-all">
-                        <span data-i18n="nav_cta">ابدأ الآن / اطلب موهبة</span>
-                    </a>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menu">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-3 shrink-0 group">
+                <span class="w-10 h-10 rounded-xl bg-brand-900 flex items-center justify-center shadow-sm group-hover:bg-brand-800 transition">
+                    <svg width="24" height="24" viewBox="0 0 64 64" role="img" aria-label="Mahara.ai Emblem">
+                        <path d="M16 45V20L32 34L48 20V45" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="32" cy="13" r="4.5" fill="#34d399"></circle>
+                    </svg>
+                </span>
+                <div class="leading-tight">
+                    <span class="text-lg font-extrabold text-brand-950 tracking-tight">Mahara<span class="text-brand-600">.ai</span></span>
+                    <span class="block text-[11px] font-semibold text-slate-500" data-i18n="brand_sub">مهارة • GreenTech</span>
                 </div>
-            </div>
-        </div>
+            </a>
 
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-xl">
-            <a href="#vision" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700" data-i18n="nav_vision">الرؤية</a>
-            <a href="#how-it-works" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700" data-i18n="nav_how">كيف تعمل</a>
-            <a href="#talents" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700" data-i18n="nav_talents">أصحاب المهارات الموثقة</a>
-            <a href="#trust" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700" data-i18n="nav_trust">الثقة والضمان</a>
-            <a href="#investors" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700" data-i18n="nav_investors">للمستثمرين</a>
-            <div class="pt-2">
-                <a href="#talents" onclick="toggleMobileMenu()" class="block w-full text-center px-4 py-3 rounded-xl bg-emerald-600 text-white font-bold shadow-md" data-i18n="nav_cta">ابدأ الآن / اطلب موهبة</a>
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#how-it-works" class="hover:text-brand-700 transition" data-i18n="nav_how">كيف تعمل</a>
+                <a href="#services" class="hover:text-brand-700 transition" data-i18n="nav_services">خدمات جاهزة</a>
+                <a href="#talents" class="hover:text-brand-700 transition" data-i18n="nav_talents">المواهب الموثقة</a>
+                <a href="#trust" class="hover:text-brand-700 transition" data-i18n="nav_trust">Trust As a service</a>
+                <a href="#investors" class="hover:text-brand-700 transition" data-i18n="nav_investors">للمستثمرين</a>
+            </nav>
+
+            <!-- Actions: Language Switcher & Primary CTA -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button
+                    id="langToggle"
+                    type="button"
+                    onclick="toggleLanguage()"
+                    class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer"
+                >
+                    English
+                </button>
+                <a
+                    href="#services"
+                    class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+                >
+                    <i class="fa-solid fa-bolt text-brand-400"></i>
+                    <span data-i18n="nav_cta">ابدأ التعاقد</span>
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- ==================== 2. HERO SECTION & AI MATCHER ==================== -->
-    <section id="vision" class="hero-pattern text-white pt-14 pb-20 sm:pt-20 sm:pb-28 relative overflow-hidden">
-        <!-- Subtle Decorative Grid -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none"></div>
+    <main id="top">
+        <!-- Hero & Interactive AI Matcher -->
+        <section class="bg-brand-950 surface-grid text-white py-16 sm:py-24 border-b border-brand-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-900/90 border border-brand-700/60 text-brand-300 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                        <span data-i18n="hero_badge">منظومة ذكية لربط المهارات بسوق العمل مع Trust As a service</span>
+                    </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-4xl mx-auto text-center">
-                <!-- Pill Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span data-i18n="hero_badge">مدعوم بالذكاء الاصطناعي ونظام Trust-as-a-Service في مصر والمنطقة</span>
-                </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4" data-i18n="hero_title">
+                        حوّل مهارتك إلى دخل موثوق وتعاقد بأمان تام
+                    </h1>
 
-                <!-- Main Headline -->
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-5" data-i18n="hero_title">
-                    حوّل مهارتك إلى مصدر دخل موثوق.. وتعاقد بأمان
-                </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8" data-i18n="hero_subtitle">
+                        يبني المساعد الذكي سيرتك المهنية ويعرضها على صفحتك داخل المنصة، ويربط أصحاب المهارات بالشركات والأفراد محلياً وعالمياً عبر عقود ذكية وضمان مالي وفق Trust As a service.
+                    </p>
 
-                <!-- Bilingual Slogan -->
-                <p class="text-base sm:text-xl text-emerald-300 font-bold mb-4" data-i18n="hero_slogan">
-                    من المهارة إلى الفرصة: ربط المواهب بسوق العمل الإنتاجي بثقة
-                </p>
-                <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10" data-i18n="hero_subtitle">
-                    منصة ذكية تبني سيرتك الذاتية وتوثّق مهاراتك في البرمجة، المونتاج، تصميم الأزياء، الرسم، والكتابة، وتربطك مباشرة بالشركات والأفراد محلياً وعالمياً عبر عقود ذكية تضمن حقوق الطرفين.
-                </p>
-
-                <!-- Interactive Search / AI Matcher Bar -->
-                <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-white/15 shadow-2xl">
-                    <form onsubmit="handleAISearch(event)" class="flex flex-col sm:flex-row gap-2.5">
-                        <div class="relative flex-1 flex items-center bg-white rounded-xl px-4 py-3.5 text-slate-900">
-                            <i class="fa-solid fa-wand-magic-sparkles text-emerald-600 text-lg me-3"></i>
-                            <input 
-                                type="text" 
-                                id="aiSearchInput" 
-                                class="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 placeholder-slate-400 focus:outline-none" 
-                                placeholder="اكتب ما تحتاجه.. مثال: أحتاج مونتير فيديوهات ريلز أو مبرمج تطبيقات"
-                                data-i18n-placeholder="search_placeholder"
-                            >
+                    <!-- AI Matcher Input Form -->
+                    <form id="aiMatcherForm" class="bg-white p-2 sm:p-2.5 rounded-2xl shadow-xl max-w-2xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <div class="flex-1 flex items-center gap-3 px-3 py-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-brand-600 text-base shrink-0"></i>
+                            <input
+                                id="aiMatcherInput"
+                                type="text"
+                                class="w-full bg-transparent text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none"
+                                placeholder="اكتب المهارة المطلوبة.. مثال: برمجة، مونتاج، رسم بورتريه، تقرير مالي"
+                                data-i18n-placeholder="matcher_placeholder"
+                            />
                         </div>
-                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 shrink-0">
-                            <i class="fa-solid fa-robot"></i>
-                            <span data-i18n="search_btn">ابحث بالمساعد الذكي</span>
+                        <button
+                            type="submit"
+                            class="px-5 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold transition shrink-0 cursor-pointer"
+                            data-i18n="matcher_btn"
+                        >
+                            مطابقة فورية
                         </button>
                     </form>
 
-                    <!-- Quick Prompt Chips -->
-                    <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-slate-300">
-                        <span class="opacity-75" data-i18n="quick_prompts_label">أمثلة سريعة:</span>
-                        <button type="button" onclick="quickSearch('مونتير فيديوهات ريلز', 'editing')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" data-i18n="chip_editing">مونتاج ريلز</button>
-                        <button type="button" onclick="quickSearch('مبرمج تطبيقات فلاتر ويب', 'programming')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" data-i18n="chip_prog">تطوير تطبيقات</button>
-                        <button type="button" onclick="quickSearch('مصممة أزياء وباترونات رقمية', 'fashion')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" data-i18n="chip_fashion">تصميم أزياء</button>
-                        <button type="button" onclick="quickSearch('رسام رقمي وهوية بصرية', 'illustration')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" data-i18n="chip_art">رسم وتصميم</button>
+                    <!-- Quick Skill Chips -->
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
+                        <span class="text-slate-400 font-semibold" data-i18n="quick_label">اقتراحات سريعة:</span>
+                        <button type="button" onclick="applyQuickMatch('برمجة')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" data-i18n="chip_dev">برمجة</button>
+                        <button type="button" onclick="applyQuickMatch('مونتاج')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" data-i18n="chip_video">مونتاج</button>
+                        <button type="button" onclick="applyQuickMatch('رسم')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" data-i18n="chip_art">رسم بورتريه</button>
+                        <button type="button" onclick="applyQuickMatch('مالي')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" data-i18n="chip_fin">تقارير مالية</button>
+                        <button type="button" onclick="applyQuickMatch('بحث')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" data-i18n="chip_res">أبحاث علمية</button>
+                    </div>
+
+                    <!-- Live AI Matcher Output Banner -->
+                    <div id="matcherResultBanner" class="hidden mt-5 max-w-2xl mx-auto rounded-xl bg-brand-900/90 border border-brand-700/70 px-4 py-3 text-xs sm:text-sm text-brand-100 flex items-center justify-between gap-3">
+                        <span id="matcherResultText"></span>
+                        <button type="button" onclick="resetMatchFilter()" class="text-brand-300 hover:text-white underline font-semibold shrink-0 cursor-pointer" data-i18n="reset_filter">إظهار الكل</button>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Trust Metrics Strip -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-12 pt-8 border-t border-white/10 text-center">
+        <!-- 4-Step Workflow -->
+        <section id="how-it-works" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-2" data-i18n="how_kicker">آلية العمل</p>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3" data-i18n="how_title">كيف تعمل منصة Mahara.ai؟</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="how_desc">
+                        خطوات واضحة تربط تطوير المهارة ببناء الملف الشخصي والتعاقد الآمن مع العملاء داخل مصر وخارجها.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-900 text-white font-extrabold text-sm mb-4">01</span>
+                        <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="step1_t">بناء السيرة والصفحة بالمساعد الذكي</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1_d">
+                            يصيغ المساعد الذكي سيرتك الذاتية ويعرضها على صفحتك الشخصية داخل المنصة بشكل منظم يعكس مهاراتك.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-900 text-white font-extrabold text-sm mb-4">02</span>
+                        <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="step2_t">إثبات المهارة وTrust As a service</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2_d">
+                            توثيق المهارات والمخرجات ضمن إطار Trust As a service لرفع مستوى الموثوقية أمام الشركات والأفراد.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-900 text-white font-extrabold text-sm mb-4">03</span>
+                        <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="step3_t">ترشيح المواهب للعملاء</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3_d">
+                            عندما يكتب العميل المهارات المطلوبة، يعرض المساعد الذكي أصحاب المهارات المناسبة لإنجاز المطلوب.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-900 text-white font-extrabold text-sm mb-4">04</span>
+                        <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="step4_t">العقد الذكي وصرف المستحقات</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step4_d">
+                            يدفع العميل للمنصة عبر العقد الذكي، وتقوم المنصة بتحويل المستحقات لأصحاب المهارات بعد انتهاء المشروع.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ready-to-Order Skill Services (Clean Final Prices, Zero Discount Labels) -->
+        <section id="services" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                     <div>
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400">100%</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_1">حماية مالية بالعقد الذكي</div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-2" data-i18n="srv_kicker">باقات خدمات مباشرة</p>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2" data-i18n="srv_title">خدمات جاهزة من أصحاب المهارات</h2>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-2xl" data-i18n="srv_desc">
+                            خدمات واضحة النطاق والمخرجات محمية بعقد ذكي وضمان مالي عبر Trust As a service.
+                        </p>
                     </div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-50 text-brand-900 border border-brand-200 text-xs sm:text-sm font-bold self-start md:self-auto">
+                        <i class="fa-solid fa-shield-check text-brand-600"></i>
+                        <span data-i18n="srv_badge">ضمان مالي Trust As a service</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Service 1: Portrait drawing with frame (250 EGP) -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:border-brand-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-800 text-xs font-bold" data-i18n="srv1_tag">رسم وفنون</span>
+                                <span class="text-xs font-semibold text-slate-500" data-i18n="srv1_meta">تسليم جاهز بالإطار</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2" data-i18n="srv1_title">
+                                رسم بورتريه مع برواز
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="srv1_desc">
+                                رسم بورتريه فني بعناية وتقديمه مرفقاً ببرواز جاهز للعرض أو الإهداء، مع توثيق التسليم عبر العقد الذكي.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] text-slate-400 font-semibold" data-i18n="price_label">السعر</span>
+                                <span class="text-xl font-extrabold text-brand-900" data-i18n="srv1_price">250 جنيه</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="openContractModal('srv_portrait')"
+                                class="px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+                                data-i18n="order_btn"
+                            >
+                                تعاقد الآن
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Service 2: Full fiscal year financial report (500 EGP) -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:border-brand-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-800 text-xs font-bold" data-i18n="srv2_tag">تحليل ومالية</span>
+                                <span class="text-xs font-semibold text-slate-500" data-i18n="srv2_meta">سنة مالية كاملة</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2" data-i18n="srv2_title">
+                                تقرير مالي عن سنة مالية
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="srv2_desc">
+                                إعداد وتنظيم تقرير مالي شامل يغطي سنة مالية كاملة مع ملخص واضح للمؤشرات والنتائج لدعم قرارات الأعمال.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] text-slate-400 font-semibold" data-i18n="price_label">السعر</span>
+                                <span class="text-xl font-extrabold text-brand-900" data-i18n="srv2_price">500 جنيه</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="openContractModal('srv_financial')"
+                                class="px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+                                data-i18n="order_btn"
+                            >
+                                تعاقد الآن
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Service 3: 15-page scientific research paper (175 EGP) -->
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:border-brand-400 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-800 text-xs font-bold" data-i18n="srv3_tag">بحث علمي</span>
+                                <span class="text-xs font-semibold text-slate-500" data-i18n="srv3_meta">15 صفحة • صيغة علمية</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2" data-i18n="srv3_title">
+                                كتابة بحث من 15 صفحة بالصيغة العلمية
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="srv3_desc">
+                                صياغة وإعداد بحث متكامل من 15 صفحة وفق المنهجية والصيغة العلمية المنظمة مع مراجع وتنسيق واضح.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] text-slate-400 font-semibold" data-i18n="price_label">السعر</span>
+                                <span class="text-xl font-extrabold text-brand-900" data-i18n="srv3_price">175 جنيه</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="openContractModal('srv_research')"
+                                class="px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+                                data-i18n="order_btn"
+                            >
+                                تعاقد الآن
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verified Talents Showcase -->
+        <section id="talents" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-2" data-i18n="tal_kicker">كفاءات موثقة</p>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3" data-i18n="tal_title">أمثلة لأصحاب المهارات الموثقة</h2>
+                    <p class="text-slate-600 text-sm sm:text-base" data-i18n="tal_desc">
+                        ملفات مهنية مبنية ومحدّثة عبر المساعد الذكي وجاهزة للتعاقد المباشر مع الشركات والأفراد.
+                    </p>
+                </div>
+
+                <div id="talentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Talent 1: Programming -->
+                    <article data-keywords="برمجة programming full stack web api تطوير" class="talent-card rounded-2xl border border-slate-200 bg-slate-50/60 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-900 text-xs font-bold" data-i18n="t1_role">برمجة وتطوير</span>
+                                <span class="text-xs font-semibold text-brand-700"><i class="fa-solid fa-circle-check"></i> Trust As a service</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="t1_name">كريم منصور</h3>
+                            <p class="text-xs text-slate-500 mb-3" data-i18n="t1_cv">سيرة ذاتية مبنية بالمساعد الذكي • تطبيقات ويب وواجهات برمجية</p>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="t1_bio">
+                                يطوّر تطبيقات ويب وتكاملات برمجية للشركات المحلية والدولية مع تسليم مرحلي عبر العقد الذكي.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openContractModal('talent_karim')"
+                            class="w-full py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 text-xs font-bold transition cursor-pointer"
+                            data-i18n="hire_btn"
+                        >
+                            تعاقد بعقد ذكي
+                        </button>
+                    </article>
+
+                    <!-- Talent 2: Video Editing -->
+                    <article data-keywords="مونتاج editing video reels commercial فيديو" class="talent-card rounded-2xl border border-slate-200 bg-slate-50/60 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-900 text-xs font-bold" data-i18n="t2_role">مونتاج وصناعة محتوى</span>
+                                <span class="text-xs font-semibold text-brand-700"><i class="fa-solid fa-circle-check"></i> Trust As a service</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="t2_name">سلمى عادل</h3>
+                            <p class="text-xs text-slate-500 mb-3" data-i18n="t2_cv">سيرة ذاتية مبنية بالمساعد الذكي • مونتاج إعلاني ومقاطع قصيرة</p>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="t2_bio">
+                                تقدم مونتاجاً احترافياً وإيقاعاً بصرياً للحملات الرقمية والقنوات التجارية داخل مصر وخارجها.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openContractModal('talent_salma')"
+                            class="w-full py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 text-xs font-bold transition cursor-pointer"
+                            data-i18n="hire_btn"
+                        >
+                            تعاقد بعقد ذكي
+                        </button>
+                    </article>
+
+                    <!-- Talent 3: Portrait & Financial Reporting -->
+                    <article data-keywords="رسم بورتريه مالي financial portrait art تقرير" class="talent-card rounded-2xl border border-slate-200 bg-slate-50/60 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-900 text-xs font-bold" data-i18n="t3_role">رسم وتقارير مالية</span>
+                                <span class="text-xs font-semibold text-brand-700"><i class="fa-solid fa-circle-check"></i> Trust As a service</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="t3_name">ياسمين حسن</h3>
+                            <p class="text-xs text-slate-500 mb-3" data-i18n="t3_cv">سيرة ذاتية مبنية بالمساعد الذكي • بورتريه وتقارير مالية سنوية</p>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="t3_bio">
+                                تجمع بين الدقة الفنية في رسم البورتريه والوضوح التحليلي في إعداد التقارير المالية السنوية.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openContractModal('talent_yasmin')"
+                            class="w-full py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 text-xs font-bold transition cursor-pointer"
+                            data-i18n="hire_btn"
+                        >
+                            تعاقد بعقد ذكي
+                        </button>
+                    </article>
+
+                    <!-- Talent 4: Scientific Research -->
+                    <article data-keywords="بحث علمي research academic writing كتابة" class="talent-card rounded-2xl border border-slate-200 bg-slate-50/60 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-900 text-xs font-bold" data-i18n="t4_role">أبحاث وكتابة علمية</span>
+                                <span class="text-xs font-semibold text-brand-700"><i class="fa-solid fa-circle-check"></i> Trust As a service</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="t4_name">طارق إبراهيم</h3>
+                            <p class="text-xs text-slate-500 mb-3" data-i18n="t4_cv">سيرة ذاتية مبنية بالمساعد الذكي • أبحاث علمية وتوثيق منهجي</p>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="t4_bio">
+                                متخصص في إعداد الأبحاث بالصيغة العلمية المنظمة والتحقق من المراجع والبيانات بدقة عالية.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openContractModal('talent_tarek')"
+                            class="w-full py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 text-xs font-bold transition cursor-pointer"
+                            data-i18n="hire_btn"
+                        >
+                            تعاقد بعقد ذكي
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust As a service & Legal Governance -->
+        <section id="trust" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
                     <div>
-                        <div class="text-2xl sm:text-3xl font-black text-white">AI-Verified</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_2">توثيق عملي للمهارات</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400">24/7</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_3">مساعد ذكي لبناء الملف</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-black text-white">Local & Global</div>
-                        <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_4">فرص من مصر والعالم</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. HOW IT WORKS (4 CLEAR STEPS) ==================== -->
-    <section id="how-it-works" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider" data-i18n="how_kicker">رحلة العمل المتكاملة</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-i18n="how_title">كيف تعمل منصة Mahara.ai؟</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="how_desc">منظومة متكاملة تنقلك من مجرد امتلاك المهارة إلى التعاقد الموثق واستلام المستحقات بأمان تام.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Step 1 -->
-                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 card-hover relative">
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-file-invoice"></i>
-                        </div>
-                        <span class="text-3xl font-black text-slate-200">01</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="step1_title">بناء الملف بالمساعد الذكي</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1_desc">
-                        تُدخل مهاراتك وخبراتك فيقوم المساعد الذكي بصياغة سيرتك الذاتية وتجهيز صفحتك المهنية داخل المنصة بصورة احترافية.
-                    </p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 card-hover relative">
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-certificate"></i>
-                        </div>
-                        <span class="text-3xl font-black text-slate-200">02</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="step2_title">إثبات المهارة وختم الثقة</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2_desc">
-                        تقييم ذكي ومراجعة لمخرجاتك لمنحك شارة "مهارة موثقة" ضمن إطار Trust-as-a-Service لزيادة ثقة الشركات والعملاء بك.
-                    </p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 card-hover relative">
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-users-viewfinder"></i>
-                        </div>
-                        <span class="text-3xl font-black text-slate-200">03</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="step3_title">المطابقة الذكية مع العملاء</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3_desc">
-                        عندما يكتب العميل (من مصر أو العالم) المهارات التي يحتاجها، يرشح له المساعد الذكي فوراً أنسب المواهب الموثقة للمهمة.
-                    </p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 card-hover relative shadow-lg">
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl border border-emerald-500/30">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <span class="text-3xl font-black text-slate-700">04</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="step4_title">العقد الذكي والضمان المالي</h3>
-                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="step4_desc">
-                        يُودع العميل قيمة المشروع لدى المنصة عبر العقد الذكي، وتُصرف المستحقات لصاحب المهارة فور إتمام المشروع وتسليمه.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. VERIFIED TALENTS SHOWCASE ==================== -->
-    <section id="talents" class="py-16 sm:py-24 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider" data-i18n="talents_kicker">نماذج حية من المنصة</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="talents_title">أمثلة لأصحاب المهارات الموثقة</h2>
-                    <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="talents_desc">
-                        تم بناء ملفاتهم وتوثيق مهاراتهم عبر المساعد الذكي في Mahara.ai. اختر التخصص أو اطلب التعاقد بعقد ذكي مضمون.
-                    </p>
-                </div>
-                <div id="activeSearchBanner" class="hidden items-center gap-2 px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold border border-emerald-200">
-                    <i class="fa-solid fa-sparkles text-emerald-600"></i>
-                    <span id="activeSearchText"></span>
-                    <button onclick="resetTalentFilter()" class="ms-2 underline text-emerald-700 hover:text-emerald-950" data-i18n="clear_filter">إلغاء التصفية</button>
-                </div>
-            </div>
-
-            <!-- Filter Tabs -->
-            <div class="flex flex-wrap gap-2 mb-8" role="tablist">
-                <button onclick="filterTalents('all')" data-cat="all" class="filter-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all" data-i18n="cat_all">الكل (6)</button>
-                <button onclick="filterTalents('programming')" data-cat="programming" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all" data-i18n="cat_prog">البرمجة</button>
-                <button onclick="filterTalents('editing')" data-cat="editing" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all" data-i18n="cat_edit">المونتاج</button>
-                <button onclick="filterTalents('fashion')" data-cat="fashion" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all" data-i18n="cat_fashion">تصميم الأزياء</button>
-                <button onclick="filterTalents('illustration')" data-cat="illustration" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all" data-i18n="cat_art">الرسم والتصميم</button>
-                <button onclick="filterTalents('writing')" data-cat="writing" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all" data-i18n="cat_write">الكتابة</button>
-            </div>
-
-            <!-- Talents Grid (Rendered Dynamically for Clean Bilingual Support) -->
-            <div id="talentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards injected via JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. TRUST-AS-A-SERVICE & LEGAL GOVERNANCE ==================== -->
-    <section id="trust" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Left Explanation -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                        <i class="fa-solid fa-lock text-emerald-600"></i>
-                        <span>Trust-as-a-Service &amp; Legal Compliance</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight" data-i18n="trust_title">
-                        الثقة كخدمة: حماية تعاقدية ومالية وقانونية متكاملة
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="trust_desc">
-                        تعمل منصة <strong>Mahara.ai</strong> تحت مظلة شركة <strong>GreenTech Mobile Software</strong> وفق القوانين المصرية المنظمة للاستثمار وحماية البيانات، لضمان بيئة عمل آمنة تحمي حقوق المبدعين والشركات على حد سواء.
-                    </p>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-file-signature"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="trust_p1_t">العقد الذكي والضمان المالي (Smart Contract Escrow)</h4>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="trust_p1_d">تحديد المخرجات ومواعيد التسليم بدقة؛ يودع العميل المستحقات لدى المنصة عبر قنوات دفع مرخصة ولا تُصرف إلا بعد تسليم العمل المطابق للمواصفات.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-scale-balanced"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="trust_p2_t">قانون الاستثمار رقم 72 لسنة 2017</h4>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="trust_p2_d">كيان مؤسسي ناشئ خاضع لأحكام قانون الاستثمار المصري، مما يوفر الحوكمة والشفافية وحماية حقوق الملكية الفكرية للمنصة والمستخدمين.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-user-shield"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="trust_p3_t">قانون حماية البيانات الشخصية رقم 151 لسنة 2020</h4>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="trust_p3_d">تُعالج البيانات الشخصية بموافقة صريحة ولأغراض محددة مع تأمين كامل للسجلات وحفظ حقوق المستخدمين في الاطلاع والتعديل.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Interactive Smart Contract Flow Diagram -->
-                <div class="lg:col-span-6">
-                    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl">
-                        <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-800">
-                            <div>
-                                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Escrow Protocol</span>
-                                <h3 class="text-lg sm:text-xl font-bold mt-0.5" data-i18n="escrow_box_title">آلية الضمان المالي في كل تعاقد</h3>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-                                <i class="fa-solid fa-check-circle me-1"></i> Protected
-                            </span>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-                                <div class="w-9 h-9 rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center shrink-0">1</div>
-                                <div class="flex-1">
-                                    <div class="font-bold text-sm sm:text-base" data-i18n="esc_1_t">اتفاق النطاق والعقد الذكي</div>
-                                    <div class="text-xs text-slate-400" data-i18n="esc_1_d">توثيق المخرجات، المدة الزمنية، والقيمة المالية المتفق عليها.</div>
-                                </div>
-                                <i class="fa-solid fa-file-contract text-emerald-400 text-lg"></i>
-                            </div>
-
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-                                <div class="w-9 h-9 rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center shrink-0">2</div>
-                                <div class="flex-1">
-                                    <div class="font-bold text-sm sm:text-base" data-i18n="esc_2_t">إيداع المبلغ لدى المنصة (Escrow)</div>
-                                    <div class="text-xs text-slate-400" data-i18n="esc_2_d">يدفع العميل قيمة المشروع لتأمين جدية التعاقد وحفظ حق المبدع.</div>
-                                </div>
-                                <i class="fa-solid fa-vault text-emerald-400 text-lg"></i>
-                            </div>
-
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-                                <div class="w-9 h-9 rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center shrink-0">3</div>
-                                <div class="flex-1">
-                                    <div class="font-bold text-sm sm:text-base" data-i18n="esc_3_t">تنفيذ المشروع وتسليمه</div>
-                                    <div class="text-xs text-slate-400" data-i18n="esc_3_d">يقوم صاحب المهارة بتسليم العمل وفق المعايير المحددة في العقد.</div>
-                                </div>
-                                <i class="fa-solid fa-laptop-code text-emerald-400 text-lg"></i>
-                            </div>
-
-                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/40">
-                                <div class="w-9 h-9 rounded-full bg-emerald-400 text-slate-950 font-black flex items-center justify-center shrink-0">4</div>
-                                <div class="flex-1">
-                                    <div class="font-bold text-sm sm:text-base text-emerald-300" data-i18n="esc_4_t">اعتماد التسليم وصرف المستحقات</div>
-                                    <div class="text-xs text-emerald-100/80" data-i18n="esc_4_d">تحويل المستحقات لصاحب المهارة فور اعتماد العميل للمشروع.</div>
-                                </div>
-                                <i class="fa-solid fa-money-bill-transfer text-emerald-300 text-lg"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. INVESTOR TEASER BANNER ==================== -->
-    <section id="investors" class="py-16 sm:py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white p-8 sm:p-12 lg:p-14 border border-emerald-800/50 shadow-2xl relative overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-                    <div class="lg:col-span-7 space-y-4">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold" data-i18n="inv_badge">
-                            للمستثمرين وشركاء النمو | For Investors
-                        </span>
-                        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight" data-i18n="inv_title">
-                            استثمر في مستقبل اقتصاد المهارات في مصر والشرق الأوسط
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-2" data-i18n="trust_kicker">الموثوقية والحوكمة</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4" data-i18n="trust_title">
+                            Trust As a service والإطار القانوني لـ GreenTech Mobile Software
                         </h2>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="inv_desc">
-                            تجمع <strong>Mahara.ai</strong> بين نموذج AI SaaS عالي الهوامش وعمولات الضمان المالي (Escrow Fees)، مستندةً إلى قاعدة مواهب شابة تتجاوز 3.5 مليون مستقل في مصر والمنطقة.
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-i18n="trust_desc">
+                            تعمل المنصة تحت مظلة شركة GreenTech Mobile Software وفق الأطر القانونية المصرية لتأمين التعاقدات وحماية البيانات والملكية الفكرية.
                         </p>
 
-                        <!-- Equity Overview Pills -->
-                        <div class="flex flex-wrap gap-3 pt-2">
-                            <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-                                <span class="text-xs text-slate-300 block" data-i18n="eq_founders_lbl">حصة المؤسسين (Founders)</span>
-                                <span class="text-xl font-black text-white">60%</span>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                                <h3 class="text-sm font-extrabold text-brand-900 mb-1" data-i18n="gov1_t">قانون الاستثمار المصري رقم 72 لسنة 2017</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="gov1_d">
+                                    مظلة استثمارية وحوكمة مؤسسية تدعم بيئة الأعمال والشركات الناشئة في جمهورية مصر العربية.
+                                </p>
                             </div>
-                            <div class="px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30">
-                                <span class="text-xs text-emerald-200 block" data-i18n="eq_inv_lbl">المتاحة للمستثمرين (Investors)</span>
-                                <span class="text-xl font-black text-emerald-300">40%</span>
-                            </div>
-                            <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-                                <span class="text-xs text-slate-300 block" data-i18n="eq_law_lbl">الإطار القانوني</span>
-                                <span class="text-sm font-bold text-white" data-i18n="eq_law_val">قانون الاستثمار 72 لسنة 2017</span>
+
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                                <h3 class="text-sm font-extrabold text-brand-900 mb-1" data-i18n="gov2_t">قانون حماية البيانات الشخصية رقم 151 لسنة 2020</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="gov2_d">
+                                    معالجة البيانات بموافقة واضحة، وحماية السرية وأمن المعلومات، وصون حقوق أصحاب البيانات والملكية الفكرية.
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5 justify-end">
-                        <button onclick="openInvestorModal()" class="w-full px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-file-shield"></i>
-                            <span data-i18n="inv_cta_deck">طلب العرض التفصيلي (Pitch Deck &amp; NDA)</span>
-                        </button>
-                        <a href="https://www.linkedin.com/company/greentechsoftware/" target="_blank" rel="noopener" class="w-full px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/15 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-linkedin text-emerald-400 text-lg"></i>
-                            <span data-i18n="inv_cta_linkedin">تواصل مع GreenTech Mobile Software</span>
-                        </a>
+                    <!-- Equity Structure Card (60% Founders / 40% Investors) -->
+                    <div id="investors" class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-1" data-i18n="eq_kicker">هيكل الملكية والاستثمار</p>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-4" data-i18n="eq_title">توزيع الحصص المقترح</h3>
+
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                    <span data-i18n="eq_founders">المؤسسون (Founders)</span>
+                                    <span class="text-brand-800">60%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                                    <div class="h-full bg-brand-900 rounded-full" style="width: 60%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-bold text-slate-800 mb-1.5">
+                                    <span data-i18n="eq_investors">المستثمرون (Investors)</span>
+                                    <span class="text-brand-700">40%</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                                    <div class="h-full bg-brand-500 rounded-full" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 space-y-1.5">
+                            <p><strong class="text-slate-900" data-i18n="entity_label">الكيان القانوني:</strong> GreenTech Mobile Software</p>
+                            <p><strong class="text-slate-900">TAX No:</strong> 699-224-616</p>
+                            <p class="pt-1 text-slate-500" data-i18n="nda_note">
+                                تُشارك التفاصيل التشغيلية والمالية الكاملة للمستثمرين المهتمين وفق اتفاقية السرية (NDA).
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- ==================== 7. FOOTER ==================== -->
-    <footer class="bg-slate-950 text-slate-300 pt-14 pb-10 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
-                <!-- Col 1: Brand & Legal Entity -->
-                <div class="lg:col-span-2 space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl font-extrabold text-white">Mahara<span class="text-emerald-400">.ai</span></span>
-                        <span class="text-slate-600">|</span>
-                        <span class="text-xl font-bold text-emerald-400">مهارة</span>
-                    </div>
-                    <p class="text-sm text-slate-400 max-w-md leading-relaxed" data-i18n="footer_about">
-                        منصة ذكية لتمكين أصحاب المهارات الشخصية والإبداعية والتقنية وربطهم بسوق العمل الإنتاجي محلياً وعالمياً عبر العقود الذكية ونظام Trust-as-a-Service.
-                    </p>
-                    <div class="pt-2 space-y-1 text-xs text-slate-400">
-                        <p class="font-bold text-white">Legal Entity: GreenTech Mobile Software</p>
-                        <p>TAX No: <span class="font-mono text-emerald-400 font-semibold">699-224-616</span></p>
-                        <p data-i18n="footer_law">شركة ناشئة خاضعة لأحكام قانون الاستثمار المصري رقم 72 لسنة 2017</p>
-                    </div>
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-slate-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-extrabold text-white">Mahara<span class="text-brand-400">.ai</span></span>
+                    <span class="text-brand-400 font-bold">مهارة</span>
                 </div>
-
-                <!-- Col 2: Quick Links -->
-                <div>
-                    <h4 class="text-white font-bold text-sm mb-4" data-i18n="footer_links_t">روابط المنصة</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li><a href="#vision" class="hover:text-emerald-400 transition-colors" data-i18n="nav_vision">الرؤية</a></li>
-                        <li><a href="#how-it-works" class="hover:text-emerald-400 transition-colors" data-i18n="nav_how">كيف تعمل</a></li>
-                        <li><a href="#talents" class="hover:text-emerald-400 transition-colors" data-i18n="nav_talents">أصحاب المهارات الموثقة</a></li>
-                        <li><a href="#investors" class="hover:text-emerald-400 transition-colors" data-i18n="nav_investors">للمستثمرين</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 3: Legal & Official Channels -->
-                <div>
-                    <h4 class="text-white font-bold text-sm mb-4" data-i18n="footer_legal_t">الحوكمة والروابط الرسمية</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li>
-                            <button onclick="openLegalModal('privacy')" class="hover:text-emerald-400 transition-colors text-start" data-i18n="footer_privacy">
-                                سياسة الخصوصية وحماية البيانات (قانون 151/2020)
-                            </button>
-                        </li>
-                        <li>
-                            <button onclick="openLegalModal('terms')" class="hover:text-emerald-400 transition-colors text-start" data-i18n="footer_terms">
-                                شروط الاستخدام والعقد الذكي والملكية الفكرية
-                            </button>
-                        </li>
-                        <li>
-                            <a href="https://greentechsoftware.github.io/Mahara.ai/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:underline">
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                                <span>greentechsoftware.github.io/Mahara.ai</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/company/greentechsoftware/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-400">
-                                <i class="fa-brands fa-linkedin"></i>
-                                <span>LinkedIn — GreenTech Software</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                <p class="text-xs text-slate-400">GreenTech Mobile Software • TAX No: 699-224-616</p>
+                <p class="text-xs text-slate-400" data-i18n="footer_law">خاضعة لقانون الاستثمار رقم 72 لسنة 2017 وقانون حماية البيانات رقم 151 لسنة 2020</p>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>© 2026 GreenTech Mobile Software (TAX No: 699-224-616). All rights reserved.</p>
-                <p data-i18n="footer_nda_note">حفاظاً على الملكية الفكرية، تُشارك التفاصيل الخوارزمية والمالية الكاملة بعد توقيع NDA.</p>
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold">
+                <a
+                    href="https://greentechsoftware.github.io/Mahara.ai/"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white transition"
+                >
+                    <i class="fa-solid fa-globe text-brand-400"></i>
+                    <span>greentechsoftware.github.io/Mahara.ai</span>
+                </a>
+                <a
+                    href="https://www.linkedin.com/company/greentechsoftware/"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white transition"
+                >
+                    <i class="fa-brands fa-linkedin text-brand-400"></i>
+                    <span>LinkedIn</span>
+                </a>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== MODAL 1: TALENT PROFILE & SMART CONTRACT ESCROW ==================== -->
-    <div id="talentModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8">
-            <!-- Modal Header -->
-            <div class="bg-slate-900 text-white p-6 flex items-start justify-between">
-                <div class="flex items-center gap-4">
-                    <div id="modalAvatar" class="w-14 h-14 rounded-2xl bg-emerald-600 flex items-center justify-center text-xl font-black text-white shrink-0"></div>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h3 id="modalName" class="text-xl font-extrabold"></h3>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-                                <i class="fa-solid fa-circle-check"></i>
-                                <span data-i18n="verified_badge">مهارة موثقة ✓</span>
-                            </span>
-                        </div>
-                        <p id="modalRole" class="text-sm text-slate-300 mt-1"></p>
-                    </div>
+    <!-- Smart Contract & Escrow Modal -->
+    <div id="contractModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl">
+            <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-extrabold text-brand-700" data-i18n="modal_badge">Trust As a service • Smart Contract</span>
+                    <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 mt-0.5"></h3>
                 </div>
-                <button onclick="closeModal('talentModal')" class="text-slate-400 hover:text-white p-1.5 rounded-lg" aria-label="Close">
-                    <i class="fa-solid fa-xmark text-xl"></i>
+                <button type="button" onclick="closeContractModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <!-- Modal Body -->
-            <div class="p-6 space-y-6">
-                <!-- AI Generated Portfolio Summary -->
-                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                    <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-1.5">
-                        <i class="fa-solid fa-robot text-emerald-600"></i>
-                        <span data-i18n="modal_ai_summary_t">ملخص السيرة الذاتية وتقييم المهارة (AI-Verified Summary)</span>
-                    </div>
-                    <p id="modalBio" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            <div class="py-4 space-y-3 text-sm text-slate-600">
+                <p id="modalDesc" class="leading-relaxed"></p>
+                <div class="rounded-xl bg-brand-50 border border-brand-200 p-3.5 flex items-center justify-between">
+                    <span class="font-bold text-brand-950" data-i18n="modal_amount_label">قيمة الضمان في العقد الذكي:</span>
+                    <span id="modalPrice" class="text-base font-extrabold text-brand-800"></span>
                 </div>
-
-                <!-- Key Metrics -->
-                <div class="grid grid-cols-3 gap-3 text-center">
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-xs text-slate-500 block" data-i18n="modal_trust_lbl">مؤشر الثقة</span>
-                        <span id="modalTrust" class="text-lg font-black text-emerald-600"></span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-xs text-slate-500 block" data-i18n="modal_projects_lbl">مشاريع مكتملة</span>
-                        <span id="modalProjects" class="text-lg font-black text-slate-900"></span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <span class="text-xs text-slate-500 block" data-i18n="modal_rate_lbl">نطاق التعاقد</span>
-                        <span id="modalRate" class="text-sm sm:text-base font-extrabold text-slate-900"></span>
-                    </div>
-                </div>
-
-                <!-- Interactive Smart Contract & Escrow Simulation -->
-                <div class="border-t border-slate-200 pt-5">
-                    <h4 class="font-extrabold text-slate-900 text-base mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-file-signature text-emerald-600"></i>
-                        <span data-i18n="modal_contract_t">بدء التعاقد الذكي والضمان المالي (Smart Contract Escrow)</span>
-                    </h4>
-
-                    <div id="contractFormArea" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="modal_scope_lbl">وصف نطاق المشروع والمخرجات المطلوبة</label>
-                            <textarea id="contractScopeInput" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" placeholder="مثال: تنفيذ 10 فيديوهات ريلز احترافية خلال 7 أيام..."></textarea>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="modal_budget_lbl">قيمة الضمان المالي (EGP / USD)</label>
-                                <input id="contractAmountInput" type="text" value="3,500 EGP" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="modal_delivery_lbl">مدة التسليم المتفق عليها</label>
-                                <input id="contractDaysInput" type="text" value="7 Days / أيام" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600">
-                            </div>
-                        </div>
-
-                        <button onclick="simulateSmartContract()" class="w-full mt-2 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-shield-check"></i>
-                            <span data-i18n="modal_submit_contract">إنشاء العقد الذكي وإيداع الضمان بالمنصة</span>
-                        </button>
-                    </div>
-
-                    <!-- Simulation Result Feedback -->
-                    <div id="contractSuccessBox" class="hidden p-4 rounded-2xl bg-slate-900 text-white space-y-3 mt-3">
-                        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
-                            <i class="fa-solid fa-circle-check text-lg"></i>
-                            <span data-i18n="sim_success_title">تم تفعيل العقد الذكي وحجز مبلغ الضمان بنجاح!</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                            <div class="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">
-                                1. <span data-i18n="sim_step1">تم الإيداع بالمنصة ✓</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300">
-                                2. <span data-i18n="sim_step2">قيد التنفيذ والتسليم</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-400">
-                                3. <span data-i18n="sim_step3">صرف المستحقات عند الاعتماد</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-slate-300" data-i18n="sim_note">
-                            ملاحظة: أموالك محفوظة بالكامل لدى Mahara.ai ولن تُحوّل لصاحب المهارة إلا بعد استلامك للمشروع وموافقتك النهائية.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL 2: INVESTOR NDA REQUEST ==================== -->
-    <div id="investorModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 sm:p-8">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
-                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="inv_modal_t">طلب ملف المستثمرين التفصيلي (NDA)</h3>
-                <button onclick="closeModal('investorModal')" class="text-slate-400 hover:text-slate-700 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-            <form onsubmit="submitInvestorRequest(event)" class="space-y-4 mt-4">
-                <p class="text-xs sm:text-sm text-slate-600" data-i18n="inv_modal_d">
-                    حفاظاً على الملكية الفكرية لشركة GreenTech Mobile Software، يرجى تسجيل بياناتك لطلب النسخة الكاملة من Pitch Deck وتوقيع اتفاقية السرية (NDA).
+                <p class="text-xs text-slate-500" data-i18n="modal_flow_note">
+                    يقوم العميل بإيداع المبلغ لدى المنصة عبر العقد الذكي، وتُحوّل المستحقات لصاحب المهارة بعد إتمام المشروع وتسليمه.
                 </p>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="inv_name_lbl">الاسم الكامل / الجهة الاستثمارية</label>
-                    <input type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="inv_email_lbl">البريد الإلكتروني الرسمي</label>
-                    <input type="email" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all" data-i18n="inv_send_btn">
-                    إرسال طلب التواصل
-                </button>
-                <div id="invSuccessMsg" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold text-center" data-i18n="inv_sent_ok">
-                    تم تسجيل طلبك بنجاح! سيتواصل معك فريق GreenTech Mobile Software قريباً.
-                </div>
-            </form>
-        </div>
-    </div>
+                <div id="modalConfirmation" class="hidden rounded-xl bg-emerald-100 text-brand-950 border border-emerald-300 px-3.5 py-2.5 text-xs font-bold"></div>
+            </div>
 
-    <!-- ==================== MODAL 3: LEGAL & PRIVACY POLICY ==================== -->
-    <div id="legalModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
-                <h3 id="legalModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
-                <button onclick="closeModal('legalModal')" class="text-slate-400 hover:text-slate-700 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                <button type="button" onclick="closeContractModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-50 cursor-pointer" data-i18n="modal_cancel">
+                    إغلاق
+                </button>
+                <button type="button" onclick="confirmEscrowContract()" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer" data-i18n="modal_confirm">
+                    تأكيد العقد الذكي والضمان
                 </button>
             </div>
-            <div id="legalModalBody" class="mt-4 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT: BILINGUAL ENGINE, TALENTS DATA & INTERACTIVITY ==================== -->
     <script>
-        let currentLang = 'ar';
-        let currentCategory = 'all';
-
-        // Verified Talents Dataset (Bilingual)
-        const talentsData = [
-            {
-                id: 1,
-                category: 'programming',
-                initials: 'أ م',
-                initialsEn: 'AM',
-                nameAr: 'أحمد محمود',
-                nameEn: 'Ahmed Mahmoud',
-                roleAr: 'مطور تطبيقات موبايل ويب (Flutter & Node.js)',
-                roleEn: 'Full-Stack & Flutter Mobile Developer',
-                locationAr: 'القاهرة، مصر',
-                locationEn: 'Cairo, Egypt',
-                trust: '99%',
-                projects: 28,
-                rateAr: '4,000 - 15,000 ج.م',
-                rateEn: '$150 - $600 / Project',
-                skills: ['Flutter', 'Node.js', 'REST APIs', 'Firebase'],
-                bioAr: 'تم التحقق من مهاراته البرمجية عبر اختبارات الكود العملية في Mahara.ai. متخصص في بناء تطبيقات التجارة الإلكترونية والمنصات الخدمية بأداء عالٍ وتسليم منضبط.',
-                bioEn: 'Verified via practical code assessments on Mahara.ai. Specializes in high-performance cross-platform mobile apps and scalable backend APIs.'
+        const contractItems = {
+            srv_portrait: {
+                arTitle: 'رسم بورتريه مع برواز',
+                enTitle: 'Portrait Drawing with Frame',
+                arDesc: 'تنفيذ بورتريه مرسوم بعناية وتسليمه مرفقاً ببرواز جاهز مع ضمان حقوق الطرفين عبر العقد الذكي.',
+                enDesc: 'Custom portrait drawing delivered with a ready frame, protected by Smart Contract & Trust As a service.',
+                arPrice: '250 جنيه',
+                enPrice: '250 EGP'
             },
-            {
-                id: 2,
-                category: 'editing',
-                initials: 'س ع',
-                initialsEn: 'SA',
-                nameAr: 'سارة عبد الرحمن',
-                nameEn: 'Sara Abdelrahman',
-                roleAr: 'مونتير وصانعة محتوى مرئي (Reels & YouTube)',
-                roleEn: 'Senior Video Editor & Motion Creator',
-                locationAr: 'الإسكندرية، مصر',
-                locationEn: 'Alexandria, Egypt',
-                trust: '98%',
-                projects: 45,
-                rateAr: '1,500 - 6,000 ج.م',
-                rateEn: '$60 - $250 / Package',
-                skills: ['Premiere Pro', 'After Effects', 'Reels / TikTok', 'Color Grading'],
-                bioAr: 'تم اعتماد ملف أعمالها بواسطة المساعد الذكي. متخصصة في مونتاج الفيديوهات القصيرة عالية التفاعل لصناع المحتوى والشركات التجارية.',
-                bioEn: 'Portfolio verified by Mahara AI. Specializes in high-retention short-form video editing, dynamic captions, and commercial storytelling.'
+            srv_financial: {
+                arTitle: 'تقرير مالي عن سنة مالية',
+                enTitle: 'Full Fiscal Year Financial Report',
+                arDesc: 'إعداد تقرير مالي متكامل يغطي سنة مالية كاملة بصورة منظمة وواضحة.',
+                enDesc: 'Comprehensive financial report covering a full fiscal year with clear structured metrics.',
+                arPrice: '500 جنيه',
+                enPrice: '500 EGP'
             },
-            {
-                id: 3,
-                category: 'fashion',
-                initials: 'ن ح',
-                initialsEn: 'NH',
-                nameAr: 'نورهان حسن',
-                nameEn: 'Nourhan Hassan',
-                roleAr: 'مصممة أزياء وباترونات رقمية (CLO 3D)',
-                roleEn: 'Fashion Designer & 3D Pattern Maker',
-                locationAr: 'المنصورة، مصر',
-                locationEn: 'Mansoura, Egypt',
-                trust: '99%',
-                projects: 19,
-                rateAr: '2,500 - 9,000 ج.م',
-                rateEn: '$100 - $400 / Collection',
-                skills: ['CLO 3D', 'Digital Patterns', 'Tech Packs', 'Fashion Illustration'],
-                bioAr: 'تم توثيق نماذج الباترونات الرقمية وملفات التصنيع (Tech Packs) الخاصة بها. تخدم العلامات التجارية المحلية والمصانع الإقليمية.',
-                bioEn: 'Verified digital pattern-making and manufacturing Tech Packs. Collaborates with emerging fashion brands and garment factories.'
+            srv_research: {
+                arTitle: 'كتابة بحث من 15 صفحة بالصيغة العلمية',
+                enTitle: '15-Page Scientific Research Paper',
+                arDesc: 'كتابة بحث من 15 صفحة وفق الصيغة العلمية المنظمة والمراجع المعتمدة.',
+                enDesc: '15-page research paper written in structured scientific format with proper citations.',
+                arPrice: '175 جنيه',
+                enPrice: '175 EGP'
             },
-            {
-                id: 4,
-                category: 'illustration',
-                initials: 'ك ط',
-                initialsEn: 'KT',
-                nameAr: 'كريم طارق',
-                nameEn: 'Kareem Tarek',
-                roleAr: 'رسام رقمي ومصمم هويات بصرية',
-                roleEn: 'Digital Illustrator & Brand Identity Designer',
-                locationAr: 'أسيوط، مصر',
-                locationEn: 'Asyut, Egypt',
-                trust: '97%',
-                projects: 34,
-                rateAr: '2,000 - 8,000 ج.م',
-                rateEn: '$80 - $350 / Brand',
-                skills: ['Illustrator', 'Character Art', 'Brand Identity', 'UI Assets'],
-                bioAr: 'تم التحقق من أصالة رسوماته الرقمية وتصميماته البصرية. يقدم حلول هوية متكاملة ورسومات مخصصة للتطبيقات والكتب.',
-                bioEn: 'Verified original digital artwork and visual branding systems. Delivers custom illustrations for apps, publishing, and startups.'
+            talent_karim: {
+                arTitle: 'تعاقد مع كريم منصور (برمجة وتطوير)',
+                enTitle: 'Smart Contract with Karim Mansour (Software Development)',
+                arDesc: 'تعاقد على مهام البرمجة وتطوير الويب مع إيداع المستحقات في العقد الذكي حتى التسليم.',
+                enDesc: 'Contract for web & software engineering milestones held in Smart Contract escrow until delivery.',
+                arPrice: 'حسب نطاق العقد الذكي',
+                enPrice: 'Per Smart Contract Scope'
             },
-            {
-                id: 5,
-                category: 'writing',
-                initials: 'م ش',
-                initialsEn: 'MS',
-                nameAr: 'مريم الشناوي',
-                nameEn: 'Mariam El-Shenawy',
-                roleAr: 'كاتبة محتوى تسويقي وسيناريوهات إعلانية',
-                roleEn: 'Copywriter & Commercial Scriptwriter',
-                locationAr: 'الجيزة، مصر',
-                locationEn: 'Giza, Egypt',
-                trust: '99%',
-                projects: 52,
-                rateAr: '1,200 - 5,000 ج.م',
-                rateEn: '$50 - $220 / Campaign',
-                skills: ['Copywriting', 'UX Writing', 'Video Scripts', 'SEO Arabic/EN'],
-                bioAr: 'حاصلة على تقييم 99% في وضوح الصياغة والالتزام بالمواعيد. تكتب محتوى الحملات الإعلانية وواجهات التطبيقات باللغتين العربية والإنجليزية.',
-                bioEn: '99% Trust Score for clarity and on-time delivery. Crafts bilingual ad copy, video scripts, and conversion-focused UX microcopy.'
+            talent_salma: {
+                arTitle: 'تعاقد مع سلمى عادل (مونتاج وصناعة محتوى)',
+                enTitle: 'Smart Contract with Salma Adel (Video Editing)',
+                arDesc: 'تعاقد على إنتاج ومونتاج الفيديو مع حفظ الحقوق عبر Trust As a service.',
+                enDesc: 'Contract for video editing & production protected under Trust As a service.',
+                arPrice: 'حسب نطاق العقد الذكي',
+                enPrice: 'Per Smart Contract Scope'
             },
-            {
-                id: 6,
-                category: 'programming',
-                initials: 'ي س',
-                initialsEn: 'YS',
-                nameAr: 'يوسف سامي',
-                nameEn: 'Youssef Sami',
-                roleAr: 'مهندس واجهات أمامية وتجربة مستخدم (React / UI)',
-                roleEn: 'Frontend Engineer & UI/UX Specialist',
-                locationAr: 'طنطا، مصر',
-                locationEn: 'Tanta, Egypt',
-                trust: '98%',
-                projects: 23,
-                rateAr: '3,500 - 12,000 ج.م',
-                rateEn: '$140 - $500 / Project',
-                skills: ['React', 'Tailwind CSS', 'Figma', 'Next.js'],
-                bioAr: 'تم توثيق سرعة وجودة بناء الواجهات التفاعلية لديه عبر منصة Mahara.ai، مع سجل خالٍ من التأخير في التسليم.',
-                bioEn: 'Verified frontend engineering quality and responsive UI architecture on Mahara.ai with a 100% on-time delivery record.'
-            }
-        ];
-
-        // Translations Dictionary
-        const i18n = {
-            ar: {
-                nav_vision: 'الرؤية',
-                nav_how: 'كيف تعمل',
-                nav_talents: 'أصحاب المهارات الموثقة',
-                nav_trust: 'الثقة والضمان',
-                nav_investors: 'للمستثمرين',
-                nav_cta: 'ابدأ الآن / اطلب موهبة',
-                hero_badge: 'مدعوم بالذكاء الاصطناعي ونظام Trust-as-a-Service في مصر والمنطقة',
-                hero_title: 'حوّل مهارتك إلى مصدر دخل موثوق.. وتعاقد بأمان',
-                hero_slogan: 'من المهارة إلى الفرصة: ربط المواهب بسوق العمل الإنتاجي بثقة',
-                hero_subtitle: 'منصة ذكية تبني سيرتك الذاتية وتوثّق مهاراتك في البرمجة، المونتاج، تصميم الأزياء، الرسم، والكتابة، وتربطك مباشرة بالشركات والأفراد محلياً وعالمياً عبر عقود ذكية تضمن حقوق الطرفين.',
-                search_placeholder: 'اكتب ما تحتاجه.. مثال: أحتاج مونتير فيديوهات ريلز أو مبرمج تطبيقات',
-                search_btn: 'ابحث بالمساعد الذكي',
-                quick_prompts_label: 'أمثلة سريعة:',
-                chip_editing: 'مونتاج ريلز',
-                chip_prog: 'تطوير تطبيقات',
-                chip_fashion: 'تصميم أزياء',
-                chip_art: 'رسم وتصميم',
-                stat_1: 'حماية مالية بالعقد الذكي',
-                stat_2: 'توثيق عملي للمهارات',
-                stat_3: 'مساعد ذكي لبناء الملف',
-                stat_4: 'فرص من مصر والعالم',
-                how_kicker: 'رحلة العمل المتكاملة',
-                how_title: 'كيف تعمل منصة Mahara.ai؟',
-                how_desc: 'منظومة متكاملة تنقلك من مجرد امتلاك المهارة إلى التعاقد الموثق واستلام المستحقات بأمان تام.',
-                step1_title: 'بناء الملف بالمساعد الذكي',
-                step1_desc: 'تُدخل مهاراتك وخبراتك فيقوم المساعد الذكي بصياغة سيرتك الذاتية وتجهيز صفحتك المهنية داخل المنصة بصورة احترافية.',
-                step2_title: 'إثبات المهارة وختم الثقة',
-                step2_desc: 'تقييم ذكي ومراجعة لمخرجاتك لمنحك شارة "مهارة موثقة" ضمن إطار Trust-as-a-Service لزيادة ثقة الشركات والعملاء بك.',
-                step3_title: 'المطابقة الذكية مع العملاء',
-                step3_desc: 'عندما يكتب العميل (من مصر أو العالم) المهارات التي يحتاجها، يرشح له المساعد الذكي فوراً أنسب المواهب الموثقة للمهمة.',
-                step4_title: 'العقد الذكي والضمان المالي',
-                step4_desc: 'يُودع العميل قيمة المشروع لدى المنصة عبر العقد الذكي، وتُصرف المستحقات لصاحب المهارة فور إتمام المشروع وتسليمه.',
-                talents_kicker: 'نماذج حية من المنصة',
-                talents_title: 'أمثلة لأصحاب المهارات الموثقة',
-                talents_desc: 'تم بناء ملفاتهم وتوثيق مهاراتهم عبر المساعد الذكي في Mahara.ai. اختر التخصص أو اطلب التعاقد بعقد ذكي مضمون.',
-                clear_filter: 'إلغاء التصفية',
-                cat_all: 'الكل (6)',
-                cat_prog: 'البرمجة',
-                cat_edit: 'المونتاج',
-                cat_fashion: 'تصميم الأزياء',
-                cat_art: 'الرسم والتصميم',
-                cat_write: 'الكتابة',
-                verified_badge: 'مهارة موثقة ✓',
-                trust_score_lbl: 'مؤشر الثقة:',
-                completed_lbl: 'مشاريع:',
-                card_cta: 'عرض الملف والتعاقد بعقد ذكي',
-                trust_title: 'الثقة كخدمة: حماية تعاقدية ومالية وقانونية متكاملة',
-                trust_desc: 'تعمل منصة Mahara.ai تحت مظلة شركة GreenTech Mobile Software وفق القوانين المصرية المنظمة للاستثمار وحماية البيانات، لضمان بيئة عمل آمنة تحمي حقوق المبدعين والشركات على حد سواء.',
-                trust_p1_t: 'العقد الذكي والضمان المالي (Smart Contract Escrow)',
-                trust_p1_d: 'تحديد المخرجات ومواعيد التسليم بدقة؛ يودع العميل المستحقات لدى المنصة عبر قنوات دفع مرخصة ولا تُصرف إلا بعد تسليم العمل المطابق للمواصفات.',
-                trust_p2_t: 'قانون الاستثمار رقم 72 لسنة 2017',
-                trust_p2_d: 'كيان مؤسسي ناشئ خاضع لأحكام قانون الاستثمار المصري، مما يوفر الحوكمة والشفافية وحماية حقوق الملكية الفكرية للمنصة والمستخدمين.',
-                trust_p3_t: 'قانون حماية البيانات الشخصية رقم 151 لسنة 2020',
-                trust_p3_d: 'تُعالج البيانات الشخصية بموافقة صريحة ولأغراض محددة مع تأمين كامل للسجلات وحفظ حقوق المستخدمين في الاطلاع والتعديل.',
-                escrow_box_title: 'آلية الضمان المالي في كل تعاقد',
-                esc_1_t: 'اتفاق النطاق والعقد الذكي',
-                esc_1_d: 'توثيق المخرجات، المدة الزمنية، والقيمة المالية المتفق عليها.',
-                esc_2_t: 'إيداع المبلغ لدى المنصة (Escrow)',
-                esc_2_d: 'يدفع العميل قيمة المشروع لتأمين جدية التعاقد وحفظ حق المبدع.',
-                esc_3_t: 'تنفيذ المشروع وتسليمه',
-                esc_3_d: 'يقوم صاحب المهارة بتسليم العمل وفق المعايير المحددة في العقد.',
-                esc_4_t: 'اعتماد التسليم وصرف المستحقات',
-                esc_4_d: 'تحويل المستحقات لصاحب المهارة فور اعتماد العميل للمشروع.',
-                inv_badge: 'للمستثمرين وشركاء النمو | For Investors',
-                inv_title: 'استثمر في مستقبل اقتصاد المهارات في مصر والشرق الأوسط',
-                inv_desc: 'تجمع Mahara.ai بين نموذج AI SaaS عالي الهوامش وعمولات الضمان المالي (Escrow Fees)، مستندةً إلى قاعدة مواهب شابة تتجاوز 3.5 مليون مستقل في مصر والمنطقة.',
-                eq_founders_lbl: 'حصة المؤسسين (Founders)',
-                eq_inv_lbl: 'المتاحة للمستثمرين (Investors)',
-                eq_law_lbl: 'الإطار القانوني',
-                eq_law_val: 'قانون الاستثمار 72 لسنة 2017',
-                inv_cta_deck: 'طلب العرض التفصيلي (Pitch Deck & NDA)',
-                inv_cta_linkedin: 'تواصل مع GreenTech Mobile Software',
-                footer_about: 'منصة ذكية لتمكين أصحاب المهارات الشخصية والإبداعية والتقنية وربطهم بسوق العمل الإنتاجي محلياً وعالمياً عبر العقود الذكية ونظام Trust-as-a-Service.',
-                footer_law: 'شركة ناشئة خاضعة لأحكام قانون الاستثمار المصري رقم 72 لسنة 2017',
-                footer_links_t: 'روابط المنصة',
-                footer_legal_t: 'الحوكمة والروابط الرسمية',
-                footer_privacy: 'سياسة الخصوصية وحماية البيانات (قانون 151/2020)',
-                footer_terms: 'شروط الاستخدام والعقد الذكي والملكية الفكرية',
-                footer_nda_note: 'حفاظاً على الملكية الفكرية، تُشارك التفاصيل الخوارزمية والمالية الكاملة بعد توقيع NDA.',
-                modal_ai_summary_t: 'ملخص السيرة الذاتية وتقييم المهارة (AI-Verified Summary)',
-                modal_trust_lbl: 'مؤشر الثقة',
-                modal_projects_lbl: 'مشاريع مكتملة',
-                modal_rate_lbl: 'نطاق التعاقد',
-                modal_contract_t: 'بدء التعاقد الذكي والضمان المالي (Smart Contract Escrow)',
-                modal_scope_lbl: 'وصف نطاق المشروع والمخرجات المطلوبة',
-                modal_budget_lbl: 'قيمة الضمان المالي (EGP / USD)',
-                modal_delivery_lbl: 'مدة التسليم المتفق عليها',
-                modal_submit_contract: 'إنشاء العقد الذكي وإيداع الضمان بالمنصة',
-                sim_success_title: 'تم تفعيل العقد الذكي وحجز مبلغ الضمان بنجاح!',
-                sim_step1: 'تم الإيداع بالمنصة ✓',
-                sim_step2: 'قيد التنفيذ والتسليم',
-                sim_step3: 'صرف المستحقات عند الاعتماد',
-                sim_note: 'ملاحظة: أموالك محفوظة بالكامل لدى Mahara.ai ولن تُحوّل لصاحب المهارة إلا بعد استلامك للمشروع وموافقتك النهائية.',
-                inv_modal_t: 'طلب ملف المستثمرين التفصيلي (NDA)',
-                inv_modal_d: 'حفاظاً على الملكية الفكرية لشركة GreenTech Mobile Software، يرجى تسجيل بياناتك لطلب النسخة الكاملة من Pitch Deck وتوقيع اتفاقية السرية (NDA).',
-                inv_name_lbl: 'الاسم الكامل / الجهة الاستثمارية',
-                inv_email_lbl: 'البريد الإلكتروني الرسمي',
-                inv_send_btn: 'إرسال طلب التواصل',
-                inv_sent_ok: 'تم تسجيل طلبك بنجاح! سيتواصل معك فريق GreenTech Mobile Software قريباً.'
+            talent_yasmin: {
+                arTitle: 'تعاقد مع ياسمين حسن (رسم وتقارير مالية)',
+                enTitle: 'Smart Contract with Yasmin Hassan (Art & Financial Reporting)',
+                arDesc: 'تعاقد على خدمات الرسم أو التقارير المالية ضمن إطار العقد الذكي.',
+                enDesc: 'Contract for portrait art or financial reporting under Smart Contract terms.',
+                arPrice: 'حسب نطاق العقد الذكي',
+                enPrice: 'Per Smart Contract Scope'
             },
-            en: {
-                nav_vision: 'Vision',
-                nav_how: 'How It Works',
-                nav_talents: 'Verified Talents',
-                nav_trust: 'Trust-as-a-Service',
-                nav_investors: 'For Investors',
-                nav_cta: 'Get Started / Hire Talent',
-                hero_badge: 'AI-Powered Skill Verification & Trust-as-a-Service in Egypt & MENA',
-                hero_title: 'Turn Your Skill Into Reliable Income.. & Contract Safely',
-                hero_slogan: 'From Skill to Opportunity: Connecting Talent to Productive Markets with Trust',
-                hero_subtitle: 'An intelligent platform that builds your CV, verifies your skills in Programming, Video Editing, Fashion Design, Illustration, and Writing, and connects you with local & global clients via protected Smart Contracts.',
-                search_placeholder: 'Describe what you need.. e.g., Reels Video Editor or Flutter App Developer',
-                search_btn: 'AI Smart Match',
-                quick_prompts_label: 'Quick prompts:',
-                chip_editing: 'Reels Editing',
-                chip_prog: 'App Development',
-                chip_fashion: 'Fashion Design',
-                chip_art: 'Illustration & Art',
-                stat_1: 'Smart Contract Escrow',
-                stat_2: 'Practical Skill Verification',
-                stat_3: 'AI Profile & CV Builder',
-                stat_4: 'Local & Global Clients',
-                how_kicker: 'End-to-End Workflow',
-                how_title: 'How Mahara.ai Works',
-                how_desc: 'A complete ecosystem taking you from raw skill mastery to verified engagements and guaranteed payouts.',
-                step1_title: 'AI Profile & CV Builder',
-                step1_desc: 'Input your skills and experience; our AI assistant crafts your structured CV and professional portfolio page automatically.',
-                step2_title: 'Skill Verification & Trust Badge',
-                step2_desc: 'Practical AI evaluation grants you a "Verified Skill" badge under Trust-as-a-Service to boost client confidence.',
-                step3_title: 'Smart AI Client Matching',
-                step3_desc: 'When local or global clients enter required skills, Mahara AI instantly recommends the best-matched verified talents.',
-                step4_title: 'Smart Contract & Escrow Protection',
-                step4_desc: 'Clients deposit project funds into platform escrow; funds are released to talent automatically upon verified delivery.',
-                talents_kicker: 'Live Platform Profiles',
-                talents_title: 'Verified Talents Showcase',
-                talents_desc: 'Profiles built and verified via Mahara.ai Assistant. Filter by domain or initiate a protected Smart Contract.',
-                clear_filter: 'Clear Filter',
-                cat_all: 'All (6)',
-                cat_prog: 'Programming',
-                cat_edit: 'Video Editing',
-                cat_fashion: 'Fashion Design',
-                cat_art: 'Illustration & Design',
-                cat_write: 'Writing',
-                verified_badge: 'Verified Skill ✓',
-                trust_score_lbl: 'Trust Score:',
-                completed_lbl: 'Projects:',
-                card_cta: 'View Profile & Smart Contract',
-                trust_title: 'Trust-as-a-Service: Contractual, Financial & Legal Protection',
-                trust_desc: 'Operated by GreenTech Mobile Software under Egyptian Investment and Data Protection laws, ensuring a secure environment that safeguards both creators and enterprises.',
-                trust_p1_t: 'Smart Contract & Financial Escrow',
-                trust_p1_d: 'Clear deliverables and timelines; clients deposit funds via licensed payment channels, released only upon approved project delivery.',
-                trust_p2_t: 'Egyptian Investment Law No. 72 of 2017',
-                trust_p2_d: 'Registered tech startup governed by Egyptian Investment Law, ensuring corporate governance, transparency, and IP protection.',
-                trust_p3_t: 'Personal Data Protection Law No. 151 of 2020',
-                trust_p3_d: 'Explicit consent, purpose limitation, encrypted records, and full respect for user data rights.',
-                escrow_box_title: 'Escrow Protection Lifecycle',
-                esc_1_t: 'Scope & Smart Contract Agreement',
-                esc_1_d: 'Documenting deliverables, timeline, and agreed compensation.',
-                esc_2_t: 'Client Deposits Funds (Escrow)',
-                esc_2_d: 'Client deposits project amount to secure commitment and protect talent.',
-                esc_3_t: 'Execution & Deliverable Submission',
-                esc_3_d: 'Talent completes and submits work per contract milestones.',
-                esc_4_t: 'Approval & Payout Release',
-                esc_4_d: 'Funds are released to talent immediately upon client approval.',
-                inv_badge: 'For Investors & Growth Partners',
-                inv_title: 'Invest in the Future of Egypt & MENA’s Skill Economy',
-                inv_desc: 'Mahara.ai combines high-margin AI SaaS subscriptions with transactional Escrow fees, tapping into 3.5M+ skilled youth and freelancers across Egypt and MENA.',
-                eq_founders_lbl: 'Founders Equity',
-                eq_inv_lbl: 'Investors Allocation',
-                eq_law_lbl: 'Legal Framework',
-                eq_law_val: 'Investment Law No. 72 of 2017',
-                inv_cta_deck: 'Request Full Pitch Deck & NDA',
-                inv_cta_linkedin: 'Connect with GreenTech Mobile Software',
-                footer_about: 'An intelligent platform empowering personal, creative, and technical talents and connecting them to productive markets via Smart Contracts & Trust-as-a-Service.',
-                footer_law: 'Startup governed by Egyptian Investment Law No. 72 of 2017',
-                footer_links_t: 'Platform Links',
-                footer_legal_t: 'Governance & Official Links',
-                footer_privacy: 'Privacy & Data Protection Policy (Law 151/2020)',
-                footer_terms: 'Terms of Use, Smart Contract & IP Rights',
-                footer_nda_note: 'To protect IP, detailed algorithms and financial projections are shared upon NDA.',
-                modal_ai_summary_t: 'AI-Verified CV & Skill Assessment Summary',
-                modal_trust_lbl: 'Trust Score',
-                modal_projects_lbl: 'Completed',
-                modal_rate_lbl: 'Project Scope',
-                modal_contract_t: 'Initiate Smart Contract & Financial Escrow',
-                modal_scope_lbl: 'Project Deliverables & Scope Description',
-                modal_budget_lbl: 'Escrow Deposit Amount (EGP / USD)',
-                modal_delivery_lbl: 'Agreed Delivery Timeline',
-                modal_submit_contract: 'Create Smart Contract & Deposit Escrow',
-                sim_success_title: 'Smart Contract Activated & Escrow Secured!',
-                sim_step1: 'Escrow Deposited ✓',
-                sim_step2: 'In Execution & Delivery',
-                sim_step3: 'Released on Approval',
-                sim_note: 'Note: Your funds are safely held by Mahara.ai and will only be released to the talent once you approve final delivery.',
-                inv_modal_t: 'Request Detailed Investor Deck (NDA)',
-                inv_modal_d: 'To protect GreenTech Mobile Software’s intellectual property, please submit your details to request the full Pitch Deck under NDA.',
-                inv_name_lbl: 'Full Name / Investment Firm',
-                inv_email_lbl: 'Official Email Address',
-                inv_send_btn: 'Submit Inquiry',
-                inv_sent_ok: 'Request received! The GreenTech Mobile Software team will reach out shortly.'
+            talent_tarek: {
+                arTitle: 'تعاقد مع طارق إبراهيم (أبحاث وكتابة علمية)',
+                enTitle: 'Smart Contract with Tarek Ibrahim (Scientific Research)',
+                arDesc: 'تعاقد على إعداد الأبحاث بالصيغة العلمية مع ضمان التسليم عبر العقد الذكي.',
+                enDesc: 'Contract for scientific research writing protected by Smart Contract escrow.',
+                arPrice: 'حسب نطاق العقد الذكي',
+                enPrice: 'Per Smart Contract Scope'
             }
         };
 
-        // Render Talent Cards
-        function renderTalents(filterCat = 'all', customQuery = '') {
-            const grid = document.getElementById('talentsGrid');
-            const isAr = currentLang === 'ar';
-            const t = i18n[currentLang];
+        const translations = {
+            ar: {
+                brand_sub: 'مهارة • GreenTech',
+                nav_how: 'كيف تعمل',
+                nav_services: 'خدمات جاهزة',
+                nav_talents: 'المواهب الموثقة',
+                nav_trust: 'Trust As a service',
+                nav_investors: 'للمستثمرين',
+                nav_cta: 'ابدأ التعاقد',
+                hero_badge: 'منظومة ذكية لربط المهارات بسوق العمل مع Trust As a service',
+                hero_title: 'حوّل مهارتك إلى دخل موثوق وتعاقد بأمان تام',
+                hero_subtitle: 'يبني المساعد الذكي سيرتك المهنية ويعرضها على صفحتك داخل المنصة، ويربط أصحاب المهارات بالشركات والأفراد محلياً وعالمياً عبر عقود ذكية وضمان مالي وفق Trust As a service.',
+                matcher_placeholder: 'اكتب المهارة المطلوبة.. مثال: برمجة، مونتاج، رسم بورتريه، تقرير مالي',
+                matcher_btn: 'مطابقة فورية',
+                quick_label: 'اقتراحات سريعة:',
+                chip_dev: 'برمجة',
+                chip_video: 'مونتاج',
+                chip_art: 'رسم بورتريه',
+                chip_fin: 'تقارير مالية',
+                chip_res: 'أبحاث علمية',
+                reset_filter: 'إظهار الكل',
+                how_kicker: 'آلية العمل',
+                how_title: 'كيف تعمل منصة Mahara.ai؟',
+                how_desc: 'خطوات واضحة تربط تطوير المهارة ببناء الملف الشخصي والتعاقد الآمن مع العملاء داخل مصر وخارجها.',
+                step1_t: 'بناء السيرة والصفحة بالمساعد الذكي',
+                step1_d: 'يصيغ المساعد الذكي سيرتك الذاتية ويعرضها على صفحتك الشخصية داخل المنصة بشكل منظم يعكس مهاراتك.',
+                step2_t: 'إثبات المهارة وTrust As a service',
+                step2_d: 'توثيق المهارات والمخرجات ضمن إطار Trust As a service لرفع مستوى الموثوقية أمام الشركات والأفراد.',
+                step3_t: 'ترشيح المواهب للعملاء',
+                step3_d: 'عندما يكتب العميل المهارات المطلوبة، يعرض المساعد الذكي أصحاب المهارات المناسبة لإنجاز المطلوب.',
+                step4_t: 'العقد الذكي وصرف المستحقات',
+                step4_d: 'يدفع العميل للمنصة عبر العقد الذكي، وتقوم المنصة بتحويل المستحقات لأصحاب المهارات بعد انتهاء المشروع.',
+                srv_kicker: 'باقات خدمات مباشرة',
+                srv_title: 'خدمات جاهزة من أصحاب المهارات',
+                srv_desc: 'خدمات واضحة النطاق والمخرجات محمية بعقد ذكي وضمان مالي عبر Trust As a service.',
+                srv_badge: 'ضمان مالي Trust As a service',
+                srv1_tag: 'رسم وفنون',
+                srv1_meta: 'تسليم جاهز بالإطار',
+                srv1_title: 'رسم بورتريه مع برواز',
+                srv1_desc: 'رسم بورتريه فني بعناية وتقديمه مرفقاً ببرواز جاهز للعرض أو الإهداء، مع توثيق التسليم عبر العقد الذكي.',
+                srv1_price: '250 جنيه',
+                srv2_tag: 'تحليل ومالية',
+                srv2_meta: 'سنة مالية كاملة',
+                srv2_title: 'تقرير مالي عن سنة مالية',
+                srv2_desc: 'إعداد وتنظيم تقرير مالي شامل يغطي سنة مالية كاملة مع ملخص واضح للمؤشرات والنتائج لدعم قرارات الأعمال.',
+                srv2_price: '500 جنيه',
+                srv3_tag: 'بحث علمي',
+                srv3_meta: '15 صفحة • صيغة علمية',
+                srv3_title: 'كتابة بحث من 15 صفحة بالصيغة العلمية',
+                srv3_desc: 'صياغة وإعداد بحث متكامل من 15 صفحة وفق المنهجية والصيغة العلمية المنظمة مع مراجع وتنسيق واضح.',
+                srv3_price: '175 جنيه',
+                price_label: 'السعر',
+                order_btn: 'تعاقد الآن',
+                tal_kicker: 'كفاءات موثقة',
+                tal_title: 'أمثلة لأصحاب المهارات الموثقة',
+                tal_desc: 'ملفات مهنية مبنية ومحدّثة عبر المساعد الذكي وجاهزة للتعاقد المباشر مع الشركات والأفراد.',
+                t1_role: 'برمجة وتطوير',
+                t1_name: 'كريم منصور',
+                t1_cv: 'سيرة ذاتية مبنية بالمساعد الذكي • تطبيقات ويب وواجهات برمجية',
+                t1_bio: 'يطوّر تطبيقات ويب وتكاملات برمجية للشركات المحلية والدولية مع تسليم مرحلي عبر العقد الذكي.',
+                t2_role: 'مونتاج وصناعة محتوى',
+                t2_name: 'سلمى عادل',
+                t2_cv: 'سيرة ذاتية مبنية بالمساعد الذكي • مونتاج إعلاني ومقاطع قصيرة',
+                t2_bio: 'تقدم مونتاجاً احترافياً وإيقاعاً بصرياً للحملات الرقمية والقنوات التجارية داخل مصر وخارجها.',
+                t3_role: 'رسم وتقارير مالية',
+                t3_name: 'ياسمين حسن',
+                t3_cv: 'سيرة ذاتية مبنية بالمساعد الذكي • بورتريه وتقارير مالية سنوية',
+                t3_bio: 'تجمع بين الدقة الفنية في رسم البورتريه والوضوح التحليلي في إعداد التقارير المالية السنوية.',
+                t4_role: 'أبحاث وكتابة علمية',
+                t4_name: 'طارق إبراهيم',
+                t4_cv: 'سيرة ذاتية مبنية بالمساعد الذكي • أبحاث علمية وتوثيق منهجي',
+                t4_bio: 'متخصص في إعداد الأبحاث بالصيغة العلمية المنظمة والتحقق من المراجع والبيانات بدقة عالية.',
+                hire_btn: 'تعاقد بعقد ذكي',
+                trust_kicker: 'الموثوقية والحوكمة',
+                trust_title: 'Trust As a service والإطار القانوني لـ GreenTech Mobile Software',
+                trust_desc: 'تعمل المنصة تحت مظلة شركة GreenTech Mobile Software وفق الأطر القانونية المصرية لتأمين التعاقدات وحماية البيانات والملكية الفكرية.',
+                gov1_t: 'قانون الاستثمار المصري رقم 72 لسنة 2017',
+                gov1_d: 'مظلة استثمارية وحوكمة مؤسسية تدعم بيئة الأعمال والشركات الناشئة في جمهورية مصر العربية.',
+                gov2_t: 'قانون حماية البيانات الشخصية رقم 151 لسنة 2020',
+                gov2_d: 'معالجة البيانات بموافقة واضحة، وحماية السرية وأمن المعلومات، وصون حقوق أصحاب البيانات والملكية الفكرية.',
+                eq_kicker: 'هيكل الملكية والاستثمار',
+                eq_title: 'توزيع الحصص المقترح',
+                eq_founders: 'المؤسسون (Founders)',
+                eq_investors: 'المستثمرون (Investors)',
+                entity_label: 'الكيان القانوني:',
+                nda_note: 'تُشارك التفاصيل التشغيلية والمالية الكاملة للمستثمرين المهتمين وفق اتفاقية السرية (NDA).',
+                footer_law: 'خاضعة لقانون الاستثمار رقم 72 لسنة 2017 وقانون حماية البيانات رقم 151 لسنة 2020',
+                modal_badge: 'Trust As a service • Smart Contract',
+                modal_amount_label: 'قيمة الضمان في العقد الذكي:',
+                modal_flow_note: 'يقوم العميل بإيداع المبلغ لدى المنصة عبر العقد الذكي، وتُحوّل المستحقات لصاحب المهارة بعد إتمام المشروع وتسليمه.',
+                modal_cancel: 'إغلاق',
+                modal_confirm: 'تأكيد العقد الذكي والضمان',
+                modal_confirmed: 'تم تسجيل مسودة العقد الذكي وحجز الضمان المالي بنجاح.'
+            },
+            en: {
+                brand_sub: 'Mahara • GreenTech',
+                nav_how: 'How It Works',
+                nav_services: 'Ready Services',
+                nav_talents: 'Verified Talents',
+                nav_trust: 'Trust As a service',
+                nav_investors: 'Investors',
+                nav_cta: 'Start Contract',
+                hero_badge: 'Smart Skill-to-Work Ecosystem with Trust As a service',
+                hero_title: 'Turn Your Skills Into Trusted Income & Safe Contracts',
+                hero_subtitle: 'Our AI assistant builds your resume on your platform profile and connects skilled talent with individuals and companies locally and globally via Smart Contracts and Trust As a service.',
+                matcher_placeholder: 'Enter needed skill.. e.g. programming, editing, portrait, financial report',
+                matcher_btn: 'Smart Match',
+                quick_label: 'Quick picks:',
+                chip_dev: 'Programming',
+                chip_video: 'Video Editing',
+                chip_art: 'Portrait Art',
+                chip_fin: 'Financial Reports',
+                chip_res: 'Research Papers',
+                reset_filter: 'Show All',
+                how_kicker: 'Workflow',
+                how_title: 'How Mahara.ai Works',
+                how_desc: 'A clear flow connecting skill growth, AI-built profiles, and protected contracting locally and globally.',
+                step1_t: 'AI Resume & Profile Builder',
+                step1_d: 'The AI assistant structures your resume and displays it clearly on your platform profile.',
+                step2_t: 'Skill Proof & Trust As a service',
+                step2_d: 'Verified skills and deliverables under Trust As a service build confidence for clients and businesses.',
+                step3_t: 'Talent Matching for Clients',
+                step3_d: 'When a client enters required skills, the AI assistant surfaces matching talent for the job.',
+                step4_t: 'Smart Contract & Payouts',
+                step4_d: 'The client funds the platform via Smart Contract, and payouts are released to talent upon project completion.',
+                srv_kicker: 'Direct Service Packages',
+                srv_title: 'Ready-to-Order Services from Skilled Talent',
+                srv_desc: 'Clear-scope services protected by Smart Contracts and Trust As a service.',
+                srv_badge: 'Trust As a service Escrow',
+                srv1_tag: 'Art & Framing',
+                srv1_meta: 'Delivered with Frame',
+                srv1_title: 'Portrait Drawing with Frame',
+                srv1_desc: 'Handcrafted portrait drawing delivered with a ready frame, backed by Smart Contract terms.',
+                srv1_price: '250 EGP',
+                srv2_tag: 'Finance & Analysis',
+                srv2_meta: 'Full Fiscal Year',
+                srv2_title: 'Full Fiscal Year Financial Report',
+                srv2_desc: 'Structured financial report covering a complete fiscal year with clear key indicators.',
+                srv2_price: '500 EGP',
+                srv3_tag: 'Academic Research',
+                srv3_meta: '15 Pages • Scientific Format',
+                srv3_title: '15-Page Scientific Research Paper',
+                srv3_desc: '15-page research paper prepared in scientific format with structured references.',
+                srv3_price: '175 EGP',
+                price_label: 'Price',
+                order_btn: 'Contract Now',
+                tal_kicker: 'Verified Talent',
+                tal_title: 'Examples of Verified Skilled Talents',
+                tal_desc: 'AI-structured profiles ready for direct contracting with individuals and companies.',
+                t1_role: 'Software Engineering',
+                t1_name: 'Karim Mansour',
+                t1_cv: 'AI-built resume • Web apps & APIs',
+                t1_bio: 'Builds web applications and API integrations for local and global clients with milestone protection.',
+                t2_role: 'Video Editing',
+                t2_name: 'Salma Adel',
+                t2_cv: 'AI-built resume • Commercials & short-form video',
+                t2_bio: 'Delivers sharp video editing and pacing for digital campaigns and business channels.',
+                t3_role: 'Portrait & Finance',
+                t3_name: 'Yasmin Hassan',
+                t3_cv: 'AI-built resume • Portraits & annual financial reports',
+                t3_bio: 'Combines artistic portrait craft with clear analytical reporting for annual fiscal periods.',
+                t4_role: 'Scientific Research',
+                t4_name: 'Tarek Ibrahim',
+                t4_cv: 'AI-built resume • Scientific papers & structured citations',
+                t4_bio: 'Specializes in writing 15-page scientific research papers with rigorous formatting.',
+                hire_btn: 'Hire via Smart Contract',
+                trust_kicker: 'Trust & Governance',
+                trust_title: 'Trust As a service & Legal Framework — GreenTech Mobile Software',
+                trust_desc: 'Operated under GreenTech Mobile Software in alignment with Egyptian legal standards for contracting, data protection, and IP.',
+                gov1_t: 'Egyptian Investment Law No. 72 of 2017',
+                gov1_d: 'Corporate and investment framework supporting startups and business growth in Egypt.',
+                gov2_t: 'Data Protection Law No. 151 of 2020',
+                gov2_d: 'Consent-based data handling, security safeguards, data subject rights, and IP protection.',
+                eq_kicker: 'Equity & Investment',
+                eq_title: 'Proposed Ownership Split',
+                eq_founders: 'Founders',
+                eq_investors: 'Investors',
+                entity_label: 'Legal Entity:',
+                nda_note: 'Detailed operational and financial disclosures are shared with qualified investors under NDA.',
+                footer_law: 'Under Investment Law No. 72 of 2017 & Data Protection Law No. 151 of 2020',
+                modal_badge: 'Trust As a service • Smart Contract',
+                modal_amount_label: 'Smart Contract Escrow Amount:',
+                modal_flow_note: 'The client deposits funds with the platform via Smart Contract, and payouts are released to talent upon completion.',
+                modal_cancel: 'Close',
+                modal_confirm: 'Confirm Smart Contract',
+                modal_confirmed: 'Smart Contract draft and escrow reservation recorded successfully.'
+            }
+        };
 
-            let filtered = talentsData.filter(item => {
-                if (filterCat !== 'all' && item.category !== filterCat) return false;
-                if (customQuery) {
-                    const q = customQuery.toLowerCase();
-                    const searchable = `${item.nameAr} ${item.nameEn} ${item.roleAr} ${item.roleEn} ${item.skills.join(' ')} ${item.bioAr} ${item.bioEn}`.toLowerCase();
-                    return searchable.includes(q) || filterCat !== 'all';
+        let currentLang = 'ar';
+        let activeModalKey = null;
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const htmlEl = document.documentElement;
+            htmlEl.lang = lang;
+            htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
                 }
-                return true;
             });
 
-            if (filtered.length === 0) filtered = talentsData;
-
-            grid.innerHTML = filtered.map(person => `
-                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 card-hover flex flex-col justify-between">
-                    <div>
-                        <!-- Top Row: Avatar, Name, Verified Badge -->
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-900 to-emerald-800 text-white font-extrabold flex items-center justify-center text-base shrink-0 shadow-sm">
-                                    ${isAr ? person.initials : person.initialsEn}
-                                </div>
-                                <div>
-                                    <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">${isAr ? person.nameAr : person.nameEn}</h3>
-                                    <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                                        <i class="fa-solid fa-location-dot text-emerald-600"></i>
-                                        <span>${isAr ? person.locationAr : person.locationEn}</span>
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0">
-                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                                <span>${t.verified_badge}</span>
-                            </span>
-                        </div>
-
-                        <!-- Role Title -->
-                        <p class="text-sm font-bold text-slate-800 mb-2">${isAr ? person.roleAr : person.roleEn}</p>
-
-                        <!-- AI Summary Snippet -->
-                        <p class="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2">
-                            ${isAr ? person.bioAr : person.bioEn}
-                        </p>
-
-                        <!-- Skills Tags -->
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            ${person.skills.map(skill => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">${skill}</span>`).join('')}
-                        </div>
-                    </div>
-
-                    <!-- Footer Metrics & Action -->
-                    <div class="pt-4 border-t border-slate-100 space-y-3">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-500 font-medium">${t.trust_score_lbl} <strong class="text-emerald-600 font-extrabold">${person.trust}</strong></span>
-                            <span class="text-slate-500 font-medium">${t.completed_lbl} <strong class="text-slate-900 font-extrabold">${person.projects}</strong></span>
-                            <span class="font-bold text-slate-800">${isAr ? person.rateAr : person.rateEn}</span>
-                        </div>
-                        <button onclick="openTalentModal(${person.id})" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-file-signature text-emerald-400"></i>
-                            <span>${t.card_cta}</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Filter Talents by Category
-        function filterTalents(cat) {
-            currentCategory = cat;
-            document.querySelectorAll('.filter-tab').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'filter-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all';
-                } else {
-                    btn.className = 'filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all';
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) {
+                    el.placeholder = dict[key];
                 }
             });
-            renderTalents(cat);
+
+            const toggleBtn = document.getElementById('langToggle');
+            if (toggleBtn) {
+                toggleBtn.textContent = lang === 'ar' ? 'English' : 'العربية';
+            }
+
+            if (activeModalKey) {
+                renderModalDetails(activeModalKey);
+            }
         }
 
-        // Interactive AI Search Matcher
-        function handleAISearch(e) {
-            e.preventDefault();
-            const query = document.getElementById('aiSearchInput').value.trim();
-            if (!query) {
-                document.getElementById('talents').scrollIntoView({ behavior: 'smooth' });
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        }
+
+        function filterTalentsByQuery(rawQuery) {
+            const q = (rawQuery || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('.talent-card');
+            const banner = document.getElementById('matcherResultBanner');
+            const bannerText = document.getElementById('matcherResultText');
+
+            if (!q) {
+                resetMatchFilter();
                 return;
             }
 
-            // Detect category intelligently from prompt
-            let detectedCat = 'all';
-            const qLower = query.toLowerCase();
-            if (qLower.includes('مونت') || qLower.includes('فيديو') || qLower.includes('ريلز') || qLower.includes('video') || qLower.includes('edit')) detectedCat = 'editing';
-            else if (qLower.includes('برمج') || qLower.includes('تطبيق') || qLower.includes('موقع') || qLower.includes('فلاتر') || qLower.includes('dev') || qLower.includes('code') || qLower.includes('flutter')) detectedCat = 'programming';
-            else if (qLower.includes('أزياء') || qLower.includes('ازياء') || qLower.includes('باترون') || qLower.includes('fashion')) detectedCat = 'fashion';
-            else if (qLower.includes('رسم') || qLower.includes('هوية') || qLower.includes('تصميم') || qLower.includes('art') || qLower.includes('illustrat')) detectedCat = 'illustration';
-            else if (qLower.includes('كتاب') || qLower.includes('محتوى') || qLower.includes('سيناريو') || qLower.includes('writ') || qLower.includes('copy')) detectedCat = 'writing';
+            let matchedCount = 0;
+            cards.forEach((card) => {
+                const kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+                const text = card.innerText.toLowerCase();
+                const isMatch = kw.includes(q) || text.includes(q);
+                card.classList.toggle('hidden', !isMatch);
+                if (isMatch) matchedCount++;
+            });
 
-            filterTalents(detectedCat);
-
-            const banner = document.getElementById('activeSearchBanner');
-            const bannerText = document.getElementById('activeSearchText');
-            banner.classList.remove('hidden');
-            banner.classList.add('inline-flex');
-            bannerText.textContent = currentLang === 'ar' 
-                ? `ترشيحات المساعد الذكي لطلبك: "${query}"`
-                : `AI Assistant matches for: "${query}"`;
-
-            document.getElementById('talents').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function quickSearch(text, cat) {
-            document.getElementById('aiSearchInput').value = text;
-            filterTalents(cat);
-            const banner = document.getElementById('activeSearchBanner');
-            const bannerText = document.getElementById('activeSearchText');
-            banner.classList.remove('hidden');
-            banner.classList.add('inline-flex');
-            bannerText.textContent = currentLang === 'ar' 
-                ? `ترشيحات المساعد الذكي لطلبك: "${text}"`
-                : `AI Assistant matches for: "${text}"`;
-            document.getElementById('talents').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function resetTalentFilter() {
-            document.getElementById('aiSearchInput').value = '';
-            document.getElementById('activeSearchBanner').classList.add('hidden');
-            document.getElementById('activeSearchBanner').classList.remove('inline-flex');
-            filterTalents('all');
-        }
-
-        // Open Talent Smart Contract Modal
-        function openTalentModal(id) {
-            const person = talentsData.find(p => p.id === id);
-            if (!person) return;
-            const isAr = currentLang === 'ar';
-
-            document.getElementById('modalAvatar').textContent = isAr ? person.initials : person.initialsEn;
-            document.getElementById('modalName').textContent = isAr ? person.nameAr : person.nameEn;
-            document.getElementById('modalRole').textContent = `${isAr ? person.roleAr : person.roleEn} • ${isAr ? person.locationAr : person.locationEn}`;
-            document.getElementById('modalBio').textContent = isAr ? person.bioAr : person.bioEn;
-            document.getElementById('modalTrust').textContent = person.trust;
-            document.getElementById('modalProjects').textContent = person.projects;
-            document.getElementById('modalRate').textContent = isAr ? person.rateAr : person.rateEn;
-
-            // Reset contract simulation state
-            document.getElementById('contractSuccessBox').classList.add('hidden');
-            document.getElementById('contractScopeInput').value = '';
-
-            document.getElementById('talentModal').classList.remove('hidden');
-        }
-
-        function simulateSmartContract() {
-            const box = document.getElementById('contractSuccessBox');
-            box.classList.remove('hidden');
-        }
-
-        // Investor & Legal Modals
-        function openInvestorModal() {
-            document.getElementById('invSuccessMsg').classList.add('hidden');
-            document.getElementById('investorModal').classList.remove('hidden');
-        }
-
-        function submitInvestorRequest(e) {
-            e.preventDefault();
-            document.getElementById('invSuccessMsg').classList.remove('hidden');
-        }
-
-        function openLegalModal(type) {
-            const titleEl = document.getElementById('legalModalTitle');
-            const bodyEl = document.getElementById('legalModalBody');
-            const isAr = currentLang === 'ar';
-
-            if (type === 'privacy') {
-                titleEl.textContent = isAr 
-                    ? 'سياسة الخصوصية وحماية البيانات (قانون رقم 151 لسنة 2020)' 
-                    : 'Privacy & Data Protection Policy (Law No. 151 of 2020)';
-                bodyEl.innerHTML = isAr ? `
-                    <p>تلتزم شركة <strong>GreenTech Mobile Software</strong> (الرقم الضريبي: 699-224-616) في تشغيل منصة <strong>Mahara.ai</strong> بأحكام قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020:</p>
-                    <ul class="list-disc ps-5 space-y-2">
-                        <li><strong>الموافقة الصريحة وتحديد الغرض:</strong> لا تُجمع أو تُعالج أي بيانات شخصية إلا بموافقة صريحة من المستخدم ولأغراض بناء الملف المهني والمطابقة الوظيفية وتنفيذ العقود.</li>
-                        <li><strong>أمن المعلومات:</strong> نطبق ضوابط تقنية وتنظيمية لحماية البيانات من الاختراق أو الإفصاح غير المشروع.</li>
-                        <li><strong>حقوق أصحاب البيانات:</strong> يحق للمستخدم الاطلاع على بياناته، تصحيحها، أو طلب محوها وفق الضوابط القانونية المقررة.</li>
-                    </ul>
-                ` : `
-                    <p><strong>GreenTech Mobile Software</strong> (TAX No: 699-224-616) operates <strong>Mahara.ai</strong> in full compliance with Egyptian Personal Data Protection Law No. 151 of 2020:</p>
-                    <ul class="list-disc ps-5 space-y-2">
-                        <li><strong>Explicit Consent & Purpose Limitation:</strong> Personal data is collected and processed solely with explicit consent for profile creation, skill matching, and contract execution.</li>
-                        <li><strong>Data Security:</strong> Technical and organizational safeguards protect all user and enterprise records.</li>
-                        <li><strong>Data Subject Rights:</strong> Users retain statutory rights to access, rectify, or request deletion of their personal data.</li>
-                    </ul>
-                `;
-            } else {
-                titleEl.textContent = isAr 
-                    ? 'شروط الاستخدام، العقد الذكي، وحقوق الملكية الفكرية' 
-                    : 'Terms of Use, Smart Contract & Intellectual Property';
-                bodyEl.innerHTML = isAr ? `
-                    <p>تخضع منصة <strong>Mahara.ai</strong> المملوكة لشركة <strong>GreenTech Mobile Software</strong> للإطار القانوني المصري وقانون الاستثمار رقم 72 لسنة 2017:</p>
-                    <ul class="list-disc ps-5 space-y-2">
-                        <li><strong>العقد الذكي والضمان المالي:</strong> يوثق العقد الذكي نطاق العمل والمخرجات؛ وتتم عمليات الدفع والضمان حصرياً عبر قنوات وبوابات دفع مرخصة ومعتمدة قانوناً في مصر.</li>
-                        <li><strong>حقوق الملكية الفكرية:</strong> تحتفظ شركة GreenTech Mobile Software بملكية البرمجيات والخوارزميات والعلامات التجارية، بينما تنتقل ملكية مخرجات المشاريع للعميل عند السداد الكامل وفق العقد.</li>
-                        <li><strong>السرية وحماية الفكرة:</strong> يُحظر نسخ أو استغلال تقنيات المنصة دون إذن كتابي مسبق.</li>
-                    </ul>
-                ` : `
-                    <p><strong>Mahara.ai</strong>, owned by <strong>GreenTech Mobile Software</strong>, operates under Egyptian law and Investment Law No. 72 of 2017:</p>
-                    <ul class="list-disc ps-5 space-y-2">
-                        <li><strong>Smart Contract & Escrow:</strong> Defines project deliverables and timelines; all financial settlements occur strictly via licensed payment service providers.</li>
-                        <li><strong>Intellectual Property:</strong> Platform software, AI workflows, and trademarks remain the exclusive property of GreenTech Mobile Software. Client deliverable rights transfer upon full settlement.</li>
-                    </ul>
-                `;
+            if (banner && bannerText) {
+                banner.classList.remove('hidden');
+                bannerText.textContent = currentLang === 'ar'
+                    ? `نتائج المطابقة لـ "${rawQuery}": ${matchedCount} من الكفاءات الموثقة.`
+                    : `Matching results for "${rawQuery}": ${matchedCount} verified talent(s).`;
             }
 
-            document.getElementById('legalModal').classList.remove('hidden');
+            const talentsSection = document.getElementById('talents');
+            if (talentsSection) {
+                talentsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
+        function resetMatchFilter() {
+            const input = document.getElementById('aiMatcherInput');
+            if (input) input.value = '';
+            document.querySelectorAll('.talent-card').forEach((card) => card.classList.remove('hidden'));
+            const banner = document.getElementById('matcherResultBanner');
+            if (banner) banner.classList.add('hidden');
         }
 
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
+        function applyQuickMatch(term) {
+            const input = document.getElementById('aiMatcherInput');
+            if (input) input.value = term;
+            filterTalentsByQuery(term);
         }
 
-        // Bilingual Language Switcher (AR <-> EN)
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            const htmlEl = document.documentElement;
-            htmlEl.lang = currentLang;
-            htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        function renderModalDetails(key) {
+            const item = contractItems[key];
+            if (!item) return;
 
-            document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
-
-            const dict = i18n[currentLang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
-            });
-
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (dict[key]) el.placeholder = dict[key];
-            });
-
-            renderTalents(currentCategory);
+            const isAr = currentLang === 'ar';
+            document.getElementById('modalTitle').textContent = isAr ? item.arTitle : item.enTitle;
+            document.getElementById('modalDesc').textContent = isAr ? item.arDesc : item.enDesc;
+            document.getElementById('modalPrice').textContent = isAr ? item.arPrice : item.enPrice;
         }
 
-        // Initialize on load
-        window.addEventListener('DOMContentLoaded', () => {
-            renderTalents('all');
+        function openContractModal(key) {
+            activeModalKey = key;
+            renderModalDetails(key);
+            const conf = document.getElementById('modalConfirmation');
+            if (conf) {
+                conf.classList.add('hidden');
+                conf.textContent = '';
+            }
+            const modal = document.getElementById('contractModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContractModal() {
+            const modal = document.getElementById('contractModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalKey = null;
+        }
+
+        function confirmEscrowContract() {
+            const conf = document.getElementById('modalConfirmation');
+            if (conf) {
+                conf.textContent = translations[currentLang].modal_confirmed;
+                conf.classList.remove('hidden');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('aiMatcherForm');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const input = document.getElementById('aiMatcherInput');
+                    filterTalentsByQuery(input ? input.value : '');
+                });
+            }
+
+            const modal = document.getElementById('contractModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeContractModal();
+                    }
+                });
+            }
+
+            applyLanguage('ar');
         });
     </script>
 </body>
