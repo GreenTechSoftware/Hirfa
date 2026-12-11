@@ -1,4 +1,4 @@
-# 🚀 Hirfa 🇪🇬
+# 🚀 Mahara.ai 🇪🇬
 > An AI-powered tri-party ecosystem connecting companies, freelancers, and clients for full-time, part-time, and project-based contracting in Egypt, operating entirely in Egyptian Pounds (EGP).
 
 🌐 **Live Website / Prototype:** [https://greentechsoftware.github.io/Mahara.ai/](https://greentechsoftware.github.io/Mahara.ai/)
